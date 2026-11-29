@@ -21,6 +21,11 @@
           "name": "keywords",
           "multi": true,
           "label": "Keywords"
+        },
+        {
+          "component": "text",
+          "name": "json-ld",
+          "label": "json-ld"
         }
       ]
     }
