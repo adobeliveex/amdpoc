@@ -1,9 +1,11 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
   <title>Drivers and Software</title>
 </head>
 </head>
 <body>
+    <header></header>
 <main>
 <div>
   <div class="hero-banner">
@@ -19,7 +21,7 @@
     </div>
     <div>
       <div>
-        <h1>{{data.testModelByPath.item.title}}</h1>
+        <h1>{{data.productDriversByPath.item.title}}</h1>
       </div>
     </div>
   </div>
@@ -40,7 +42,7 @@
     </div>
   </div>
   <div class="accordion-drivers">
-    {{#data.testModelByPath.item.files}}
+    {{#data.productDriversByPath.item.files}}
     <div>
       <div>Windows 11 - 64-Bit Edition</div>
       <div>
@@ -55,7 +57,7 @@
 		{{/drivers}}
       </div>
     </div>
-	 {{/data.testModelByPath.item.files}}
+	 {{/data.productDriversByPath.item.files}}
    </div>
   <p>*By clicking the "Download" button, you are confirming that you have read and agree to be bound by the <a href="/en/legal/eula.html">End User License Agreement</a>. Your download will begin immediately after clicking on the "Download" button. If you do not agree to these terms and conditions, you do not have a license or permission to use and/or download the software.</p>
   <p><strong><a href="https://www.amd.com/en/support/downloads/previous-drivers.html/graphics/radeon-ai-pro/radeon-ai-pro-r9000-series/amd-radeon-ai-pro-r9600d.html">Previous Versions</a></strong></p>
@@ -67,9 +69,9 @@
       <div>Product Basics</div>
       <div>
         <ul>
-          <li><strong>Name</strong> {{data.testModelByPath.item.name}}</li>
-          <li><strong>Family</strong> {{data.testModelByPath.item.family}}</li>
-          <li><strong>Series</strong> {{data.testModelByPath.item.series}}</li>
+          <li><strong>Name</strong> {{data.productDriversByPath.item.name}}</li>
+          <li><strong>Family</strong> {{data.productDriversByPath.item.family}}</li>
+          <li><strong>Series</strong> {{data.productDriversByPath.item.series}}</li>
         </ul>
       </div>
     </div>
@@ -93,5 +95,6 @@
 
 </div>
 </main>
+<footer></footer>
 </body>
 </html>
