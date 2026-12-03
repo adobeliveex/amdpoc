@@ -1,0 +1,89 @@
+<main>
+<div>
+  <div class="hero-banner">
+    <div>
+      <div>
+        <picture>
+          <source type="image/webp" srcset="./media_12c1a428c397280d7d215bc9462019577a0eba54f.png?width=2000&#x26;format=webply&#x26;optimize=medium" media="(min-width: 600px)">
+          <source type="image/webp" srcset="./media_12c1a428c397280d7d215bc9462019577a0eba54f.png?width=750&#x26;format=webply&#x26;optimize=medium">
+          <source type="image/png" srcset="./media_12c1a428c397280d7d215bc9462019577a0eba54f.png?width=2000&#x26;format=png&#x26;optimize=medium" media="(min-width: 600px)">
+          <img loading="lazy" alt="" src="./media_12c1a428c397280d7d215bc9462019577a0eba54f.png?width=750&#x26;format=png&#x26;optimize=medium" width="1920" height="300">
+        </picture>
+      </div>
+    </div>
+    <div>
+      <div>
+        <h1>{{data.testModelByPath.item.title}}</h1>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="dark-gradient">
+  <p>ON THIS PAGE</p>
+  <ul>
+    <li><a href="#drivers-and-software">Drivers</a></li>
+    <li><a href="#specifications">Specifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</div>
+<div class="compact">
+  <h2 id="drivers-and-software">Drivers and Software</h2>
+  <div class="fragment">
+    <div>
+      <div><a href="/en/support/downloads/drivers/fragments/os-update-note">/en/support/downloads/drivers/fragments/os-update-note</a></div>
+    </div>
+  </div>
+  <div class="accordion-drivers">
+    {{#data.testModelByPath.item.files}}
+    <div>
+      <div>Windows 11 - 64-Bit Edition</div>
+      <div>
+		{{#drivers}}
+        <h3>Driver</h3>
+        <h4>{{title}}</h4>
+        <p><strong>Revision Number</strong> {{revisionNumber}}</p>
+        <p><strong>File Size</strong> {{fileSize}}</p>
+        <p><strong>Release Date</strong> releaseDate</p>
+        <p><a href="{{downloadUrl}}">Download<sup>*</sup></a></p>
+        <p><a href="/en/resources/support-articles/faqs/GPU-Driver-Autodetect.html">Learn More</a></p>
+		{{/drivers}}
+      </div>
+    </div>
+	 {{/data.testModelByPath.item.files}}
+   </div>
+  <p>*By clicking the "Download" button, you are confirming that you have read and agree to be bound by the <a href="/en/legal/eula.html">End User License Agreement</a>. Your download will begin immediately after clicking on the "Download" button. If you do not agree to these terms and conditions, you do not have a license or permission to use and/or download the software.</p>
+  <p><strong><a href="https://www.amd.com/en/support/downloads/previous-drivers.html/graphics/radeon-ai-pro/radeon-ai-pro-r9000-series/amd-radeon-ai-pro-r9600d.html">Previous Versions</a></strong></p>
+</div>
+<div class="compact">
+  <h2 id="specifications">Specifications</h2>
+  <div class="accordion-specs">
+    <div>
+      <div>Product Basics</div>
+      <div>
+        <ul>
+          <li><strong>Name</strong> {{data.testModelByPath.item.name}}</li>
+          <li><strong>Family</strong> {{data.testModelByPath.item.family}}</li>
+          <li><strong>Series</strong> {{data.testModelByPath.item.series}}</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div>Requirements</div>
+      <div>
+        <ul>
+          <li><strong>External Power Connectors</strong> 12V-2x6</li>
+          <li><strong>Total Board Power (TBP)</strong> 150W</li>
+          <li><strong>Minimum PSU Recommendation</strong> 450W</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="compact">
+  <h2 id="contact">Contact</h2>
+  <p><a href="/en/forms/contact-us/support.html">AMD Customer Care Team</a></p>
+</div>
+<div>
+
+</div>
+</main>
