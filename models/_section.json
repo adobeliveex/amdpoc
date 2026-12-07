@@ -61,6 +61,34 @@
             {
               "name": "Compact Spacing",
               "value": "compact"
+            },
+            {
+              "name": "Dark Grey Band",
+              "value": "dark-grey"
+            },
+            {
+              "name": "Background: Abstract Shapes",
+              "value": "bg-abstract"
+            },
+            {
+              "name": "Background: Teal Glow",
+              "value": "bg-teal-glow"
+            },
+            {
+              "name": "Background: Space",
+              "value": "bg-space"
+            },
+            {
+              "name": "Background: Teal Bottom Glow",
+              "value": "bg-teal-bottom-glow"
+            },
+            {
+              "name": "Background: Solutions",
+              "value": "bg-solutions"
+            },
+            {
+              "name": "Background: Silo AI",
+              "value": "bg-silo"
             }
           ]
         }
@@ -93,6 +121,9 @@
         "columns-link-lists",
         "columns-download",
         "columns-link-panels",
+        "columns-media",
+        "cards-feature",
+        "carousel-cards",
         "driver-selector",
         "accordion-drivers",
         "accordion-specs",

@@ -162,8 +162,10 @@ main .default-content-wrapper .button-container {
   margin: 0 0 26px;
 }
 
-/* the outline (italic) button sits further below preceding text on the source; solid keeps 26px */
-main .default-content-wrapper p + .button-container:has(> em) {
+/* the outline (italic) button sits further below preceding text on the source; solid keeps 26px.
+   "preceding text" is keyed on the wrapper holding a text paragraph (no sibling adjacency, so it
+   also matches in the quick-edit canvas where every paragraph is wrapped separately) */
+main .default-content-wrapper:has(p:not(.button-container)) .button-container:has(> em) {
   margin-top: 47px;
 }
 
@@ -332,8 +334,8 @@ main .section.centered > .default-content-wrapper {
 }
 
 
-/* split: small grey caption under the product image */
-main .section.split .default-content-wrapper > p:has(picture) + p {
+/* split: small grey caption under the product image (text paragraph in the image column) */
+main .section.split .default-content-wrapper:has(picture) p:not(:has(picture)) {
   color: var(--text-muted-color);
   font-size: 12px;
   line-height: 1.5;
@@ -412,7 +414,7 @@ main .section.dark-gradient ul {
   text-align: left;
 }
 
-main .section.dark-gradient .anchor-bar-toggle[aria-expanded="true"] + ul {
+main .section.dark-gradient .default-content-wrapper:has(> .anchor-bar-toggle[aria-expanded="true"]) ul {
   display: flex;
 }
 
@@ -441,7 +443,7 @@ main .section.dark-gradient li a:focus {
   }
 
   main .section.dark-gradient ul,
-  main .section.dark-gradient .anchor-bar-toggle[aria-expanded="true"] + ul {
+  main .section.dark-gradient .default-content-wrapper:has(> .anchor-bar-toggle[aria-expanded="true"]) ul {
     display: flex;
     position: static;
     flex-flow: row wrap;
@@ -533,10 +535,17 @@ main .section.split-reverse .default-content-wrapper picture img {
     display: contents;
   }
 
-  main .section.split-reverse > div:first-child > p:has(picture) {
+  main .section.split-reverse > div:first-child > p:has(picture),
+  main .section.split-reverse > div:first-child .prosemirror-editor p:has(picture) {
     grid-column: 1;
     grid-row: 1 / span 2;
     margin: 0 0 26px;
+  }
+
+  /* quick-edit canvas: the wrapper box, not the <p>, is the grid item */
+  main .section.split-reverse > div:first-child > .prosemirror-editor:has(picture) {
+    grid-column: 1;
+    grid-row: 1 / span 2;
   }
 
   main .section.split-reverse > div:first-child > :not(p:has(picture)) {
@@ -552,28 +561,268 @@ main .section.split-reverse .default-content-wrapper picture img {
   }
 }
 
+/* stylelint-disable no-descending-specificity -- the .prosemirror-editor twins only match in the quick-edit canvas, where their published counterparts never match */
+
 /* source "subheadline" intro text in centered bands */
-main .section.centered > .default-content-wrapper > p:not(:has(picture), .button-container) {
+main .section.centered > .default-content-wrapper > p:not(:has(picture), .button-container),
+main .section.centered > .default-content-wrapper .prosemirror-editor p:not(:has(picture), .button-container) {
   font-size: 19.84px;
   line-height: 31.06px;
 }
 
 /* centered: row of linked social icons (60px wide on source) */
-main .section.centered .default-content-wrapper > p:has(> a:only-child > picture) {
+main .section.centered .default-content-wrapper > p:has(> a:only-child > picture),
+main .section.centered .default-content-wrapper .prosemirror-editor p:has(> a:only-child > picture) {
   display: inline-block;
   margin: 20px 17px 26px;
   vertical-align: middle;
 }
 
-main .section.centered .default-content-wrapper > p > a > picture img {
+/* quick-edit canvas: keep the icon wrapper boxes on one line */
+main .section.centered .default-content-wrapper > .prosemirror-editor:has(> * > p > a:only-child > picture) {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+main .section.centered .default-content-wrapper > p > a > picture img,
+main .section.centered .default-content-wrapper .prosemirror-editor p > a > picture img {
   display: block;
   width: 74px;
   height: auto;
 }
 
 /* the sign-up band's text column is narrower on the source (613px vs 721px) */
-main .section.centered > .default-content-wrapper:has(.button-container) > p:not(.button-container) {
+main .section.centered > .default-content-wrapper:has(.button-container) > p:not(.button-container),
+main .section.centered > .default-content-wrapper:has(.button-container) .prosemirror-editor p:not(.button-container) {
   max-width: 613px;
   margin-left: auto;
   margin-right: auto;
+}
+
+/* stylelint-enable no-descending-specificity */
+
+/* stylelint-disable no-descending-specificity -- dark-theme overrides are scoped by body.dark and intentionally follow the light rules */
+
+/* ------------------------------------------------------------------
+ * dark: page-level theme (page metadata "theme: dark", e.g. /en/solutions/ai).
+ * Source: black page, one fixed fade/wave image behind every content band,
+ * off-white text, teal (#00c2de) eyebrows and highlighted heading words.
+ * ------------------------------------------------------------------ */
+body.dark {
+  --background-color: #000;
+  --text-color: #f8f9fa;
+  --link-color: var(--accent-color);
+  --link-hover-color: var(--accent-color);
+
+  background-color: #000;
+  color: var(--text-color);
+}
+
+body.dark main {
+  background: #000 url('images/ai-fade-background.jpg') center / cover no-repeat fixed;
+}
+
+body.dark main h1,
+body.dark main h2,
+body.dark main h3,
+body.dark main h4,
+body.dark main h5,
+body.dark main h6 {
+  color: var(--text-color);
+}
+
+/* highlighted heading words (source span.text-teal, authored as italic) */
+body.dark main :is(h1, h2, h3, h4) em {
+  color: var(--accent-color);
+  font-style: normal;
+}
+
+/* section titles (source "impactMedium"): display face, 34px mobile / 50.77px desktop */
+body.dark main .default-content-wrapper > h2,
+body.dark main .default-content-wrapper .prosemirror-editor h2 {
+  margin: 0 0 16px;
+  font-family: var(--display-font-family);
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 38px;
+}
+
+/* eyebrow above a section title. Default-content paragraphs never nest, so the descendant
+   match equals the old direct-child one; the second branch is the quick-edit canvas, where
+   the eyebrow and title sit in sibling .prosemirror-editor wrappers */
+body.dark main .default-content-wrapper p:has(+ h2),
+body.dark main .default-content-wrapper .prosemirror-editor:has(> * > p):has(+ .prosemirror-editor h2) p {
+  margin: 0 0 16px;
+  color: var(--accent-color);
+  font-family: system-ui, -apple-system, 'Segoe UI', roboto, 'Helvetica Neue', arial, 'Open Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  line-height: 20px;
+  text-transform: uppercase;
+}
+
+/* intro paragraphs in centered bands are body size on the dark page */
+body.dark main .section.centered > .default-content-wrapper > p:not(:has(picture), .button-container),
+body.dark main .section.centered > .default-content-wrapper .prosemirror-editor p:not(:has(picture), .button-container) {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* eyebrow wins over the generic intro size above */
+body.dark main .section.centered > .default-content-wrapper p:has(+ h2),
+body.dark main .section.centered > .default-content-wrapper .prosemirror-editor:has(> * > p):has(+ .prosemirror-editor h2) p {
+  font-size: 16px;
+  line-height: 20px;
+}
+
+/* customer-stories subtitle (source "subheadline"): the non-eyebrow text under the title */
+body.dark main .section:has(.carousel-cards) > .default-content-wrapper:has(h2) p:not(:has(+ h2)) {
+  font-size: 17.28px;
+  font-weight: 500;
+  line-height: 26px;
+}
+
+/* resources band: smaller eyebrow and title (source h2.text-eyebrow + "impactSmall") */
+body.dark main .section:has(.cards-bordered) > .default-content-wrapper p:has(+ h2),
+body.dark main .section:has(.cards-bordered) > .default-content-wrapper .prosemirror-editor:has(> * > p):has(+ .prosemirror-editor h2) p {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.7px;
+}
+
+body.dark main .section:has(.cards-bordered) > .default-content-wrapper > h2,
+body.dark main .section:has(.cards-bordered) > .default-content-wrapper .prosemirror-editor h2 {
+  font-size: 30px;
+  line-height: 36px;
+}
+
+/* wide product image under a centered title (Why AMD server board; source: 613px wide
+   animated-hotspots graphic starting 16px under the title) */
+body.dark main .section.centered > .default-content-wrapper:has(h2) p:has(> picture) img {
+  display: block;
+  width: 613px;
+  margin: 0 auto;
+}
+
+/* outline button (authored italic link): white on teal border, teal gradient on hover */
+body.dark main .default-content-wrapper a.button:any-link {
+  border-color: var(--accent-color);
+  background: transparent;
+  color: #fff;
+  font-size: 16px;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 70%);
+}
+
+body.dark main .default-content-wrapper a.button:hover,
+body.dark main .default-content-wrapper a.button:focus {
+  border-color: var(--accent-color);
+  background: linear-gradient(326deg, #0dcaf0 0%, #008094 58%, #005f6e 100%);
+  color: #fff;
+  text-decoration: underline;
+}
+
+body.dark main .default-content-wrapper:has(p:not(.button-container)) .button-container:has(> em) {
+  margin-top: 26px;
+}
+
+@media (width >= 1200px) {
+  body.dark main .default-content-wrapper > h2,
+  body.dark main .default-content-wrapper .prosemirror-editor h2 {
+    font-size: 50.77px;
+    line-height: 52.24px;
+  }
+
+  body.dark main .section:has(.cards-bordered) > .default-content-wrapper > h2,
+  body.dark main .section:has(.cards-bordered) > .default-content-wrapper .prosemirror-editor h2 {
+    font-size: 41.78px;
+    line-height: 47.78px;
+  }
+
+  body.dark main .section:has(.carousel-cards) > .default-content-wrapper:has(h2) p:not(:has(+ h2)) {
+    font-size: 19.84px;
+    line-height: 31.06px;
+  }
+}
+
+/* dark page band spacing: the source separates titles, card grids and buttons with
+   AMD divider spacers (default 52px, small 20px, large 72px) that are not authored content */
+body.dark main > .section.centered > .default-content-wrapper + .cards-feature-wrapper {
+  margin-top: 52px;
+}
+
+body.dark main > .section.centered:has(.carousel-cards),
+body.dark main > .section.centered:has(> .default-content-wrapper picture):has(.cards-feature) {
+  padding-bottom: 108px;
+}
+
+body.dark main > .section.centered:has(.cards-bordered) {
+  padding-bottom: 128px;
+}
+
+body.dark main > .section.centered > .carousel-cards-wrapper + .default-content-wrapper {
+  margin-top: 20px;
+}
+
+/* eyebrow line height must beat the centered intro rule (its :not() adds a class) */
+body.dark main .section.centered > .default-content-wrapper p:has(+ h2):not(.button-container),
+body.dark main .section.centered > .default-content-wrapper .prosemirror-editor:has(> * > p):has(+ .prosemirror-editor h2) p:not(.button-container) {
+  line-height: 20px;
+}
+
+/* Get Started band (ebook cards with cover images): source uses 90px band padding and a
+   small 20px spacer before the cards */
+body.dark main > .section.centered:has(.cards-feature-wrapper picture) {
+  padding-top: 90px;
+  padding-bottom: 90px;
+}
+
+body.dark main > .section.centered:has(.cards-feature-wrapper picture) > .default-content-wrapper + .cards-feature-wrapper {
+  margin-top: 20px;
+}
+
+/* ------------------------------------------------------------------
+ * AI solution detail pages: dark-grey bands and decorative band backgrounds
+ * (section styles; source: AMD .cmp-container__image band backgrounds)
+ * ------------------------------------------------------------------ */
+main > .section.dark-grey {
+  background-color: #111112;
+}
+
+/* abstract shapes, natural size, anchored to the top of the band */
+main > .section.bg-abstract {
+  background: url('images/bg-abstract.jpg') center top / auto no-repeat;
+}
+
+/* teal centre glow, fixed to the viewport like the source parallax bands */
+main > .section.bg-teal-glow {
+  background: url('images/bg-teal-glow.webp') center / cover no-repeat fixed;
+}
+
+main > .section.bg-space {
+  background: url('images/bg-space.jpg') center / cover no-repeat;
+}
+
+main > .section.bg-teal-bottom-glow {
+  background: url('images/bg-teal-bottom-glow.jpg') center bottom / 100% auto no-repeat;
+}
+
+main > .section.bg-solutions {
+  background: #000 url('images/bg-solutions.jpg') center top / cover no-repeat;
+}
+
+main > .section.bg-silo {
+  background: url('images/bg-silo.jpg') center top / 100% auto no-repeat;
+}
+
+/* footnotes bar (accordion) in a dark-grey band: the bar sits flush, no band padding */
+main > .section.dark-grey:has(.accordion) {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* centered photo band (hero-banner centered) fills its section edge to edge */
+main > .section:has(.hero-banner.centered) {
+  padding-top: 0;
+  padding-bottom: 0;
 }

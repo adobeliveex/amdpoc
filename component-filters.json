@@ -30,6 +30,9 @@
       "columns-link-lists",
       "columns-download",
       "columns-link-panels",
+      "columns-media",
+      "cards-feature",
+      "carousel-cards",
       "driver-selector",
       "accordion-drivers",
       "accordion-specs",
@@ -61,9 +64,21 @@
     ]
   },
   {
+    "id": "cards-feature",
+    "components": [
+      "cards-feature-card"
+    ]
+  },
+  {
     "id": "cards",
     "components": [
       "card"
+    ]
+  },
+  {
+    "id": "carousel-cards",
+    "components": [
+      "carousel-cards-slide"
     ]
   },
   {
@@ -104,6 +119,21 @@
   },
   {
     "id": "columns-link-panels",
+    "components": [
+      "column"
+    ]
+  },
+  {
+    "id": "column",
+    "components": [
+      "text",
+      "image",
+      "button",
+      "title"
+    ]
+  },
+  {
+    "id": "columns-media",
     "components": [
       "column"
     ]

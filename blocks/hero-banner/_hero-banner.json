@@ -40,6 +40,29 @@
           "value": "",
           "label": "Text",
           "valueType": "string"
+        },
+        {
+          "component": "aem-content",
+          "valueType": "string",
+          "name": "video",
+          "label": "Background Video (optional)",
+          "description": "Optional looping background video (e.g. .mp4 in DAM). The image is used as its poster."
+        },
+        {
+          "component": "select",
+          "name": "classes",
+          "value": "",
+          "label": "Options",
+          "options": [
+            {
+              "name": "Default",
+              "value": ""
+            },
+            {
+              "name": "Centered (tall photo band)",
+              "value": "centered"
+            }
+          ]
         }
       ]
     }

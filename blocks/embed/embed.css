@@ -1,8 +1,11 @@
+/* embed: video thumbnail with centred play button
+ * values from source computed styles (amd.com .image .cmp-image .yt-custom-img / .yt-play-button) */
 .embed {
   width: unset;
+  max-width: none;
+  margin: 0 auto 52px;
+  padding-top: 20px;
   text-align: center;
-  max-width: 800px;
-  margin: 32px auto;
 }
 
 .embed > div {
@@ -19,6 +22,9 @@
   width: 100%;
   aspect-ratio: 16 / 9;
   position: relative;
+  border-radius: 20px;
+  box-shadow: 0 8px 28px rgb(0 0 0 / 24%);
+  cursor: pointer;
 }
 
 .embed .embed-placeholder > * {
@@ -30,33 +36,63 @@
 }
 
 .embed .embed-placeholder picture img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  border-radius: 20px;
 }
 
-.embed .embed-placeholder-play button {
+/* play button: 90x90 AMD icon (65% black disc, 5% white ring, 90% white triangle) on a 5px backdrop blur */
+.embed .embed-placeholder-play button,
+.embed .embed-placeholder-play button:hover,
+.embed .embed-placeholder-play button:focus {
   box-sizing: border-box;
   position: relative;
   display: block;
-  transform: scale(3);
-  width: 22px;
-  height: 22px;
-  border: 2px solid;
-  border-radius: 20px;
+  width: clamp(45px, 12vw, 75px);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 1;
+  margin: 0;
+  border: 0;
+  border-radius: 50%;
   padding: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 90'%3E%3Cpath fill-rule='evenodd' d='M45 85a40 40 0 1 0 0-80 40 40 0 0 0 0 80ZM65 45 32.5 65V25Z' fill='black' fill-opacity='.65'/%3E%3Ccircle cx='45' cy='45' r='42.5' fill='none' stroke='white' stroke-opacity='.05' stroke-width='5'/%3E%3Cpath d='M32.74 65V25L65 44.89Z' fill='white' fill-opacity='.9'/%3E%3C/svg%3E") center / 100% no-repeat;
+  backdrop-filter: blur(5px);
+  pointer-events: none;
 }
 
-.embed .embed-placeholder-play button::before {
-  content: "";
-  display: block;
-  box-sizing: border-box;
-  position: absolute;
-  width: 0;
-  height: 10px;
-  border-top: 5px solid transparent;
-  border-bottom: 5px solid transparent;
-  border-left: 6px solid;
-  top: 4px;
-  left: 7px;
+/* loaded player keeps the thumbnail's rounded corners and shadow */
+.embed.embed-is-loaded > div {
+  overflow: hidden;
+  border-radius: 20px;
+  box-shadow: 0 8px 28px rgb(0 0 0 / 24%);
+}
+
+@media (width >= 768px) {
+  /* source: centred col-md-6 (half the content width minus the 34px gutter) */
+  .embed {
+    width: calc(50% - 17px);
+  }
+
+  .embed .embed-placeholder-play button,
+  .embed .embed-placeholder-play button:hover,
+  .embed .embed-placeholder-play button:focus {
+    width: clamp(45px, 3vw, 75px);
+  }
+}
+
+@media (width >= 900px) {
+  .embed {
+    margin-bottom: 72px;
+  }
+}
+
+@media (width >= 992px) and (width < 1200px) {
+  .embed .embed-placeholder-play button,
+  .embed .embed-placeholder-play button:hover,
+  .embed .embed-placeholder-play button:focus {
+    width: clamp(45px, 6vw, 75px);
+  }
 }

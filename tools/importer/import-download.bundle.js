@@ -42,20 +42,37 @@ var CustomImportScript = (() => {
   });
 
   // tools/importer/parsers/hero-banner.js
+  var SOURCE_ORIGIN = "https://www.amd.com";
+  function absoluteUrl(src) {
+    try {
+      return new URL(src, SOURCE_ORIGIN).href;
+    } catch (e) {
+      return src;
+    }
+  }
   function parse(element, { document }) {
     const cells = [];
     const img = element.querySelector(":scope > .cmp-container__image img") || element.querySelector(".cmp-container__image img");
+    const videoEl = element.querySelector(".cmp-container__video video");
+    const videoSource = videoEl ? videoEl.querySelector("source[src]") || (videoEl.getAttribute("src") ? videoEl : null) : null;
+    const videoSrc = videoSource ? videoSource.getAttribute("src") : "";
     const imageFrag = document.createDocumentFragment();
     if (img) {
       imageFrag.appendChild(document.createComment(" field:image "));
       const picture = img.closest("picture");
       imageFrag.appendChild(picture || img);
+    } else if (videoEl && videoEl.getAttribute("poster")) {
+      const poster = document.createElement("img");
+      poster.src = absoluteUrl(videoEl.getAttribute("poster"));
+      poster.alt = "";
+      imageFrag.appendChild(document.createComment(" field:image "));
+      imageFrag.appendChild(poster);
     }
     cells.push([imageFrag]);
     const content = element.querySelector(".hero-content-background") || element.querySelector(".cmp-container__content");
     const textFrag = document.createDocumentFragment();
     if (content) {
-      const breadcrumb = content.querySelector('.cmp-breadcrumb, nav[class*="breadcrumb"]');
+      const breadcrumb = content.querySelector('.cmp-breadcrumb, nav[class*="breadcrumb"]') || element.querySelector('.cmp-breadcrumb, nav[class*="breadcrumb"]');
       let breadcrumbList = null;
       if (breadcrumb) {
         breadcrumbList = document.createElement("ul");
@@ -84,11 +101,18 @@ var CustomImportScript = (() => {
       }
       const isInBreadcrumb = (node) => !!(breadcrumb && breadcrumb.contains(node));
       const heading = content.querySelector("h1, h2");
-      const subtitle = Array.from(content.querySelectorAll("p.sub-title, p.title, p")).find((p) => !isInBreadcrumb(p)) || null;
+      const preTitle = content.querySelector("p.pre-title");
+      const subtitle = Array.from(content.querySelectorAll("p.sub-title, p.title, p")).find((p) => !isInBreadcrumb(p) && p !== preTitle) || null;
       const ctas = Array.from(content.querySelectorAll("a[href]")).filter((a) => !isInBreadcrumb(a));
-      if (breadcrumbList || heading || subtitle || ctas.length) {
+      const preTitleText = preTitle ? preTitle.textContent.replace(/\s+/g, " ").trim() : "";
+      if (breadcrumbList || preTitleText || heading || subtitle || ctas.length) {
         textFrag.appendChild(document.createComment(" field:text "));
         if (breadcrumbList) textFrag.appendChild(breadcrumbList);
+        if (preTitleText) {
+          const p = document.createElement("p");
+          p.textContent = preTitleText;
+          textFrag.appendChild(p);
+        }
         if (heading) textFrag.appendChild(heading);
         if (subtitle) {
           const p = document.createElement("p");
@@ -106,7 +130,20 @@ var CustomImportScript = (() => {
       }
     }
     cells.push([textFrag]);
-    const block = WebImporter.Blocks.createBlock(document, { name: "hero-banner", cells });
+    const parent = element.parentElement;
+    const centered = !!(parent && parent.matches(".fixed-parallax") && img && !element.querySelector("h1") && !element.querySelector('.cmp-breadcrumb, nav[class*="breadcrumb"]'));
+    if (videoSrc) {
+      const videoUrl = absoluteUrl(videoSrc);
+      const videoFrag = document.createDocumentFragment();
+      videoFrag.appendChild(document.createComment(" field:video "));
+      const a = document.createElement("a");
+      a.href = videoUrl;
+      a.textContent = "Background video";
+      videoFrag.appendChild(a);
+      cells.push([videoFrag]);
+    }
+    const name = centered ? "hero-banner (centered)" : "hero-banner";
+    const block = WebImporter.Blocks.createBlock(document, { name, cells });
     element.replaceWith(block);
   }
 
@@ -296,11 +333,25 @@ var CustomImportScript = (() => {
       root.querySelectorAll(sel).forEach((el) => el.remove());
     });
   }
+  var THEME_ATTR = "data-excat-page-theme";
+  var SOURCE_THEMES = [
+    { selector: ".amd-bs5.background-black", theme: "dark" }
+  ];
+  function detectPageTheme(element) {
+    const hit = SOURCE_THEMES.find(({ selector }) => element.matches(selector) || element.querySelector(selector));
+    return hit ? hit.theme : "";
+  }
   function isEmptyElement(el) {
     return !el.textContent.trim() && !el.querySelector("img, picture, video, iframe, a[href], table, hr");
   }
   function headingSlug(text) {
-    return text.toLowerCase().trim().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "");
+    return text.toLowerCase().trim().replace(/\s+/g, "-").replace(/[^a-z0-9_-]/g, "");
+  }
+  function headingText(heading) {
+    if (!heading.querySelector("br")) return heading.textContent.trim();
+    const clone = heading.cloneNode(true);
+    clone.querySelectorAll("br").forEach((br) => br.replaceWith("\0"));
+    return clone.textContent.replace(/\s*\u0000\s*/g, "").trim();
   }
   function retargetAnchorLinks(element) {
     const doc = element.ownerDocument;
@@ -310,23 +361,35 @@ var CustomImportScript = (() => {
       const target = doc.getElementById(id);
       if (!target || /^H[1-6]$/.test(target.tagName)) return;
       const heading = target.querySelector("h1, h2, h3, h4, h5, h6");
-      const slug = heading && headingSlug(heading.textContent);
+      if (!heading) return;
+      let text = headingText(heading);
+      let next = heading.nextElementSibling;
+      while (next && next.tagName === heading.tagName) {
+        text += headingText(next);
+        next = next.nextElementSibling;
+      }
+      const slug = headingSlug(text);
       if (slug) a.setAttribute("href", `#${slug}`);
+    });
+  }
+  function templateInstances(payload) {
+    return (payload && payload.template && payload.template.blocks || []).flatMap((b) => b.instances || []);
+  }
+  function inBlockInstance(el, instances) {
+    return instances.some((sel) => {
+      try {
+        return !!el.closest(sel);
+      } catch (e) {
+        return false;
+      }
     });
   }
   function markDefaultContentButtons(element, payload) {
     const doc = element.ownerDocument;
-    const instances = (payload && payload.template && payload.template.blocks || []).flatMap((b) => b.instances || []);
+    const instances = templateInstances(payload);
     element.querySelectorAll(".button.btn a[href], .btn.button a[href]").forEach((a) => {
       if (a.closest("strong, em")) return;
-      const inBlock = instances.some((sel) => {
-        try {
-          return !!a.closest(sel);
-        } catch (e) {
-          return false;
-        }
-      });
-      if (inBlock) return;
+      if (inBlockInstance(a, instances)) return;
       const wrapper = a.closest(".button.btn");
       const solid = /btn-(Solid|Primary)-Black/.test(wrapper.className);
       const mark = doc.createElement(solid ? "strong" : "em");
@@ -336,6 +399,39 @@ var CustomImportScript = (() => {
   }
   function transform(hookName, element, payload) {
     if (hookName === "beforeTransform") {
+      const theme = detectPageTheme(element);
+      if (theme) element.setAttribute(THEME_ATTR, theme);
+      element.querySelectorAll("h1.text-eyebrow, h2.text-eyebrow, h3.text-eyebrow, h4.text-eyebrow").forEach((h) => {
+        const doc = h.ownerDocument;
+        const title = h.parentElement && h.parentElement.querySelector(":scope > .cmp-text h1, :scope > .cmp-text h2, :scope > .cmp-text h3, :scope > .cmp-text h4, :scope > .cmp-text h5");
+        if (title && Number(title.tagName[1]) > Number(h.tagName[1])) {
+          const promoted = doc.createElement(h.tagName.toLowerCase());
+          promoted.innerHTML = title.innerHTML;
+          title.replaceWith(promoted);
+        }
+        const p = doc.createElement("p");
+        p.className = h.className;
+        p.innerHTML = h.innerHTML;
+        h.replaceWith(p);
+      });
+      if (theme === "dark") {
+        element.querySelectorAll("h1 .text-teal, h2 .text-teal, h3 .text-teal, h4 .text-teal").forEach((span) => {
+          const em = span.ownerDocument.createElement("em");
+          em.innerHTML = span.innerHTML;
+          span.replaceWith(em);
+        });
+        element.querySelectorAll("h1 b, h2 b, h3 b, h4 b, h1 strong, h2 strong, h3 strong, h4 strong").forEach((b) => {
+          b.replaceWith(...b.childNodes);
+        });
+      }
+      const walker = element.ownerDocument.createTreeWalker(
+        element,
+        4
+        /* NodeFilter.SHOW_TEXT */
+      );
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        if (/[\u2028\u2029]/.test(node.nodeValue)) node.nodeValue = node.nodeValue.replace(/[\u2028\u2029]/g, " ");
+      }
       retargetAnchorLinks(element);
       markDefaultContentButtons(element, payload);
       removeAll(element, [
@@ -374,7 +470,16 @@ var CustomImportScript = (() => {
         ".uw-s12-tooltip",
         // Ask AMD chatbot widget
         ".chatbot",
-        ".chatbot-container"
+        ".chatbot-container",
+        // Focus-trap sentinels left by the open modal
+        "q-focus-sentinel",
+        // Ad/analytics tracking pixels and the Qualified chat beacon appended to <body>
+        'img[src*="t.co/"]',
+        'img[src*="bat.bing.com"]',
+        'img[src*="rlcdn.com"]',
+        'img[src*="doubleclick.net"]',
+        'img[src*="facebook.com/tr"]',
+        'a[href*="app.qualified.com"]'
       ]);
       element.querySelectorAll(".product-specifications > button.expansion-toggle").forEach((b) => b.remove());
       element.querySelectorAll(".anchorBar a.anchor-bar-toggle:not([href])").forEach((a) => a.remove());
@@ -382,7 +487,16 @@ var CustomImportScript = (() => {
         const menu = li.querySelector(".anchor-bar-more-menu");
         if (!menu || !menu.querySelector("li, a")) li.remove();
       });
-      element.querySelectorAll(".fixed-parallax > .cmp-container > .cmp-container__image").forEach((el) => el.remove());
+      element.querySelectorAll("span.data-uw-rm-autofix-hide").forEach((el) => el.remove());
+      const instances = templateInstances(payload);
+      element.querySelectorAll(".fixed-parallax > .cmp-container > .cmp-container__image").forEach((el) => {
+        if (!inBlockInstance(el.parentElement, instances)) el.remove();
+      });
+      if (theme === "dark") {
+        element.querySelectorAll(".cmp-container > .cmp-container__image").forEach((el) => {
+          if (!inBlockInstance(el.parentElement, instances)) el.remove();
+        });
+      }
       element.querySelectorAll("img, source").forEach((node) => {
         const urls = [node.getAttribute("src"), node.getAttribute("srcset"), node.getAttribute("data-src")].filter(Boolean).join(" ");
         if (!/\/backgrounds\/dividers\/|gradient-divider\./i.test(urls)) return;
@@ -397,6 +511,19 @@ var CustomImportScript = (() => {
       });
     }
     if (hookName === "afterTransform") {
+      const doc = element.ownerDocument;
+      const isPage = !payload || !payload.document || element === payload.document.body;
+      const theme = element.getAttribute(THEME_ATTR) || (isPage ? detectPageTheme(element) : "");
+      element.removeAttribute(THEME_ATTR);
+      if (isPage && theme && payload && payload.params) {
+        payload.params.pageMetadata = __spreadProps(__spreadValues({}, payload.params.pageMetadata || {}), { theme });
+      } else if (isPage && theme) {
+        const metadata = WebImporter.Blocks.createBlock(doc, {
+          name: "Metadata",
+          cells: { theme }
+        });
+        element.append(metadata);
+      }
       removeAll(element, [
         "header",
         "footer",
@@ -408,8 +535,34 @@ var CustomImportScript = (() => {
         "template",
         "iframe.uwif",
         "iframe.ot-text-resize",
-        "iframe.amd-feedback-iframe"
+        "iframe.amd-feedback-iframe",
+        // LiveIntent tracking sync iframe
+        "iframe#li_sync_frame",
+        'iframe[src*="liadm.com"]',
+        // Tracking pixels / Qualified chat iframe injected at runtime (after beforeTransform)
+        'img[src*="t.co/"]',
+        'img[src*="analytics.twitter.com"]',
+        'img[src*="/adsct"]',
+        'img[src*="bat.bing.com"]',
+        'img[src*="rlcdn.com"]',
+        'img[src*="doubleclick.net"]',
+        'img[src*="facebook.com/tr"]',
+        'iframe[src*="qualified.com"]',
+        'a[href*="app.qualified.com"]'
       ]);
+      element.querySelectorAll('img[src^="http"]').forEach((img) => {
+        if (img.closest("table")) return;
+        let host = "";
+        try {
+          host = new URL(img.getAttribute("src")).hostname;
+        } catch (e) {
+          return;
+        }
+        if (!/(^|\.)amd\.com$/i.test(host)) (img.closest("picture") || img).remove();
+      });
+      element.querySelectorAll("p, picture").forEach((el) => {
+        if (el.isConnected && isEmptyElement(el)) el.remove();
+      });
       element.querySelectorAll("div.divider").forEach((el) => {
         if (el.isConnected && isEmptyElement(el)) el.remove();
       });

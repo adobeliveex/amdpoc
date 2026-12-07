@@ -1,0 +1,36 @@
+{
+  "variantName": "cards-feature",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "visualCharacteristics": "Square flat filled panels with no border or shadow, large padding (~34px), uppercase eyebrow, large bold title, long body copy and an optional outlined button CTA pinned to the card bottom. Optional small icon above the eyebrow or a full-width cover image on top. Grid is 2-up for 2 or 4 cards, otherwise 3-up; one column on mobile. Option \"plain\": no panel fill or padding, smaller (18px) H4-style title, cover image flush on top (silo-ai / advancing-science overview items).",
+  "contentPattern": "One row per card: [image or icon (optional; leave empty for text-only)] | [eyebrow paragraph, heading, description (rich text with links), optional CTA link in its own paragraph].",
+  "options": [
+    {
+      "class": "plain",
+      "label": "Plain (no panel)"
+    }
+  ],
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.amd.com/en/solutions/ai.html",
+  "structure": {
+    "rows": [
+      [
+        "Image or icon (optional)",
+        "Text: eyebrow paragraph, heading, description, optional CTA link"
+      ]
+    ],
+    "note": "One row per card; empty image cell kept for text-only cards. Images up to 128px wide (or SVG) render as icons, larger ones as cover images.",
+    "model": "cards-feature > card: image, imageAlt, text"
+  },
+  "usage": {
+    "description": "Grid of flat feature/deployment/resource panels with eyebrow, large title, copy and optional button.",
+    "pagesUsing": [
+      "/en/solutions/ai",
+      "/en/solutions/ai/advancing-science",
+      "/en/solutions/ai/silo-ai"
+    ],
+    "reuseCount": 2,
+    "lastUsed": "2026-12-07"
+  },
+  "reuseGuidance": "Use for value-prop panels, deployment options or ebook/guide teasers on dark solution pages. Put the eyebrow as a paragraph directly before the heading and the CTA link in its own last paragraph. Use cards-bordered for compact bordered resource tiles."
+}

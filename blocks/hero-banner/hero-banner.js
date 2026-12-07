@@ -41,19 +41,106 @@ function decorateBreadcrumb(contentRow) {
   home.append(label);
 }
 
+const VIDEO_EXT = /\.(mp4|webm|ogv|mov|m4v)$/i;
+
 /**
- * Hero banner: background image row + text row (H1, subheading, optional CTA).
+ * A row whose only content is a single link to a video file is the optional
+ * background video (xwalk field `video`). Returns the URL or null.
+ * @param {Element} row
+ */
+function getVideoUrl(row) {
+  if (row.querySelector('picture, h1, h2, h3, h4, h5, h6, ul, ol')) return null;
+  const links = row.querySelectorAll('a[href]');
+  let href = '';
+  if (links.length === 1 && row.textContent.trim() === links[0].textContent.trim()) {
+    href = links[0].getAttribute('href');
+  } else if (!links.length) {
+    href = row.textContent.trim();
+  }
+  if (!href || /\s/.test(href)) return null;
+  try {
+    const url = new URL(href, window.location.href);
+    return VIDEO_EXT.test(url.pathname) ? url.href : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+/**
+ * Muted looping background video over the poster image, with a pause/play
+ * toggle. Does not autoplay when the user prefers reduced motion.
+ * @param {Element} block
+ * @param {Element} mediaRow
+ * @param {string} src
+ */
+function decorateVideo(block, mediaRow, src) {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const video = document.createElement('video');
+  video.className = 'hero-banner-video';
+  video.muted = true;
+  video.loop = true;
+  video.playsInline = true;
+  video.setAttribute('muted', '');
+  video.setAttribute('playsinline', '');
+  video.setAttribute('aria-hidden', 'true');
+  video.setAttribute('tabindex', '-1');
+  video.preload = reduced ? 'none' : 'auto';
+  const poster = mediaRow.querySelector('img');
+  if (poster) video.poster = poster.currentSrc || poster.src;
+  const source = document.createElement('source');
+  source.src = src;
+  const ext = new URL(src).pathname.split('.').pop().toLowerCase();
+  if (ext === 'mp4' || ext === 'm4v') source.type = 'video/mp4';
+  else if (ext === 'webm') source.type = 'video/webm';
+  video.append(source);
+
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'hero-banner-video-toggle';
+  const render = () => {
+    const { paused } = video;
+    toggle.classList.toggle('is-paused', paused);
+    toggle.setAttribute('aria-label', paused ? 'Play background video' : 'Pause background video');
+  };
+  toggle.addEventListener('click', () => {
+    if (video.paused) video.play().catch(() => {});
+    else video.pause();
+  });
+  video.addEventListener('play', render);
+  video.addEventListener('pause', render);
+  // the poster image stays visible until the video can actually play
+  video.addEventListener('playing', () => block.classList.add('hero-banner-video-playing'), { once: true });
+
+  mediaRow.append(video);
+  block.append(toggle);
+  block.classList.add('hero-banner-has-video');
+  render();
+
+  if (!reduced) {
+    video.autoplay = true;
+    video.play().catch(() => render());
+  }
+}
+
+/**
+ * Hero banner: background image row + text row (H1, subheading, optional CTA)
+ * + optional background video row (link to a video file).
  * @param {Element} block
  */
 export default function decorate(block) {
   const rows = [...block.children];
   let mediaRow = null;
   let contentRow = null;
+  let videoUrl = null;
 
   rows.forEach((row) => {
     const onlyPicture = row.querySelector('picture')
       && !row.textContent.trim();
-    if (onlyPicture && !mediaRow) mediaRow = row;
+    const rowVideo = !videoUrl && !onlyPicture ? getVideoUrl(row) : null;
+    if (rowVideo) {
+      videoUrl = rowVideo;
+      row.remove();
+    } else if (onlyPicture && !mediaRow) mediaRow = row;
     else if (!contentRow && row.textContent.trim()) contentRow = row;
   });
 
@@ -70,13 +157,27 @@ export default function decorate(block) {
         img.loading = 'eager';
       }
     }
-  } else {
+  } else if (!videoUrl) {
     block.classList.add('hero-banner-no-image');
+  }
+
+  if (videoUrl) {
+    if (!mediaRow) {
+      mediaRow = document.createElement('div');
+      mediaRow.classList.add('hero-banner-media');
+      block.prepend(mediaRow);
+    }
+    decorateVideo(block, mediaRow, videoUrl);
   }
 
   if (contentRow) {
     contentRow.classList.add('hero-banner-content');
     decorateBreadcrumb(contentRow);
+    // a short paragraph directly above the H1 is the eyebrow (source .pre-title)
+    const eyebrow = contentRow.querySelector('h1')?.previousElementSibling;
+    if (eyebrow?.tagName === 'P' && !eyebrow.querySelector('a, picture') && eyebrow.textContent.trim()) {
+      eyebrow.classList.add('hero-banner-eyebrow');
+    }
     // a title-only text cell (optionally led by a breadcrumb trail) renders the
     // compact banner; any supporting copy or CTA keeps the tall expressive look
     const hasCopy = [...contentRow.querySelectorAll('p, ul, ol')]

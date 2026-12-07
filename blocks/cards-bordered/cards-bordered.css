@@ -3,7 +3,8 @@
   margin-bottom: 56px;
 }
 
-.cards-bordered > ul {
+.cards-bordered > ul,
+.cards-bordered .prosemirror-editor ul {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -12,7 +13,8 @@
   gap: 56px 34px;
 }
 
-.cards-bordered > ul > li {
+.cards-bordered > ul > li,
+.cards-bordered .prosemirror-editor ul > li {
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
@@ -26,18 +28,23 @@
 }
 
 /* whole card activates its primary link (see cards-bordered.js) */
-.cards-bordered > ul > li.cards-bordered-linked {
+.cards-bordered > ul > li.cards-bordered-linked,
+.cards-bordered .prosemirror-editor ul > li.cards-bordered-linked {
   cursor: pointer;
 }
 
 .cards-bordered > ul > li:hover,
-.cards-bordered > ul > li:has(a:focus-visible) {
+.cards-bordered > ul > li:has(a:focus-visible),
+.cards-bordered .prosemirror-editor ul > li:hover,
+.cards-bordered .prosemirror-editor ul > li:has(a:focus-visible) {
   box-shadow: 0 4px 10px 0 rgb(0 0 0 / 24%);
 }
 
 /* accent border only on whole-card-clickable cards (source .card.has-link) */
 .cards-bordered > ul > li.cards-bordered-linked:hover,
-.cards-bordered > ul > li.cards-bordered-linked:has(a:focus-visible) {
+.cards-bordered > ul > li.cards-bordered-linked:has(a:focus-visible),
+.cards-bordered .prosemirror-editor ul > li.cards-bordered-linked:hover,
+.cards-bordered .prosemirror-editor ul > li.cards-bordered-linked:has(a:focus-visible) {
   border-color: var(--accent-color);
 }
 
@@ -87,7 +94,7 @@
   text-decoration: underline;
 }
 
-.cards-bordered .cards-bordered-card-body > p {
+.cards-bordered li .cards-bordered-card-body > p {
   flex: 1 1 auto;
   margin: 0 0 10px;
   color: var(--text-color);
@@ -96,15 +103,16 @@
 }
 
 /* CTA link with chevron */
-.cards-bordered .cards-bordered-card-body > p.cards-bordered-cta {
+.cards-bordered li .cards-bordered-card-body > p.cards-bordered-cta {
   display: flex;
   flex-direction: column;
   flex: 0 1 auto;
   margin: 0;
 }
 
-/* stacked CTA links sit at the card bottom (source .card-links) */
-.cards-bordered .cards-bordered-card-body > :not(.cards-bordered-cta) + p.cards-bordered-cta {
+/* stacked CTA links sit at the card bottom (source .card-links). The card body is inside the
+   block's <li>; the quick-edit canvas wraps the <ul> as a whole, so these siblings stay siblings */
+.cards-bordered li .cards-bordered-card-body > :not(.cards-bordered-cta) + p.cards-bordered-cta {
   margin-top: auto;
 }
 
@@ -147,27 +155,135 @@ main .cards-bordered .cards-bordered-cta a:hover {
     padding-bottom: 10px;
   }
 
-  .cards-bordered .cards-bordered-card-body > p:not(.cards-bordered-cta) {
+  .cards-bordered li .cards-bordered-card-body > p:not(.cards-bordered-cta) {
     padding-bottom: 6px;
   }
 }
 
+/* stylelint-disable no-descending-specificity -- the .prosemirror-editor twins only match in the quick-edit canvas, where their published counterparts never match */
+
 /* grid: bootstrap row-cols-md-* switches at 768px on source */
 @media (width >= 768px) {
   .cards-bordered.cards-bordered-2-up > ul,
-  .cards-bordered.cards-bordered-4-up > ul {
+  .cards-bordered.cards-bordered-4-up > ul,
+  .cards-bordered.cards-bordered-2-up .prosemirror-editor ul,
+  .cards-bordered.cards-bordered-4-up .prosemirror-editor ul {
     grid-template-columns: repeat(2, 1fr);
   }
 
   .cards-bordered.cards-bordered-3-up > ul,
-  .cards-bordered.cards-bordered-thirds > ul {
+  .cards-bordered.cards-bordered-thirds > ul,
+  .cards-bordered.cards-bordered-3-up .prosemirror-editor ul,
+  .cards-bordered.cards-bordered-thirds .prosemirror-editor ul {
     grid-template-columns: repeat(3, 1fr);
   }
 
   /* image cards and link-list cards (heading + links) run 4-up;
-     text-only sets of four with descriptions stay 2x2 */
-  .cards-bordered.cards-bordered-4-up:not(.cards-bordered-thirds, :has(> ul > li:not(.cards-bordered-links-only))) > ul,
-  .cards-bordered.cards-bordered-4-up:not(.cards-bordered-thirds):has(.cards-bordered-card-image) > ul {
+     text-only sets of four with descriptions stay 2x2. The :where() branch is the quick-edit
+     canvas (wrapped <ul>); it adds no specificity and never matches on the published page */
+  .cards-bordered.cards-bordered-4-up:not(.cards-bordered-thirds, :has(> ul > li:not(.cards-bordered-links-only)), :where(:has(> .prosemirror-editor ul > li:not(.cards-bordered-links-only)))) > ul,
+  .cards-bordered.cards-bordered-4-up:not(.cards-bordered-thirds):has(.cards-bordered-card-image) > ul,
+  .cards-bordered.cards-bordered-4-up:not(.cards-bordered-thirds, :has(> ul > li:not(.cards-bordered-links-only)), :where(:has(> .prosemirror-editor ul > li:not(.cards-bordered-links-only)))) .prosemirror-editor ul,
+  .cards-bordered.cards-bordered-4-up:not(.cards-bordered-thirds):has(.cards-bordered-card-image) .prosemirror-editor ul {
     grid-template-columns: repeat(4, 1fr);
   }
 }
+
+/* ------------------------------------------------------------------
+ * dark page theme (body.dark, e.g. /en/solutions/ai resources tiles).
+ * Source: translucent charcoal cards, white title/text, #2899ff CTA,
+ * row-cols-md-2 row-cols-lg-4 (4-up from 992px).
+ * ------------------------------------------------------------------ */
+body.dark .cards-bordered > ul > li,
+body.dark .cards-bordered .prosemirror-editor ul > li {
+  background-color: rgb(26 26 27 / 80%);
+  color: #fff;
+
+  /* source text-align: start, even inside a centered section */
+  text-align: start;
+}
+
+/* stylelint-enable no-descending-specificity */
+
+body.dark .cards-bordered .cards-bordered-card-body h3,
+body.dark .cards-bordered .cards-bordered-card-body h3 a:any-link,
+body.dark .cards-bordered .cards-bordered-card-body h3 a:hover,
+body.dark .cards-bordered .cards-bordered-card-body p:not(.cards-bordered-cta) {
+  color: #fff;
+}
+
+body.dark main .cards-bordered .cards-bordered-cta a.button:any-link,
+body.dark main .cards-bordered .cards-bordered-cta a:any-link,
+body.dark main .cards-bordered .cards-bordered-cta a.button:hover,
+body.dark main .cards-bordered .cards-bordered-cta a:hover {
+  color: #2899ff;
+}
+
+@media (width >= 992px) {
+  body.dark .cards-bordered.cards-bordered-4-up:not(.cards-bordered-thirds) > ul,
+  body.dark .cards-bordered.cards-bordered-4-up:not(.cards-bordered-thirds) .prosemirror-editor ul {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* stylelint-disable no-descending-specificity -- the rules below only refine card-count and
+   body.dark cases; their .prosemirror-editor twins only match in the quick-edit canvas */
+
+/* five cards (e.g. /en/solutions/ai/advancing-science product portfolio; source
+   row-cols-md-2 row-cols-lg-3 row-cols-xl-5): 2, then 3, then 5 per row, with a short last
+   row centered (source .row justify-content: center) */
+@media (width >= 768px) {
+  .cards-bordered:has(> ul > li:nth-child(5):last-child) > ul,
+  .cards-bordered:has(> ul > li:nth-child(5):last-child) .prosemirror-editor ul,
+  .cards-bordered:has(.prosemirror-editor ul > li:nth-child(5):last-child) .prosemirror-editor ul {
+    --cards-bordered-per-row: 2;
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .cards-bordered:has(> ul > li:nth-child(5):last-child) > ul > li,
+  .cards-bordered:has(> ul > li:nth-child(5):last-child) .prosemirror-editor ul > li,
+  .cards-bordered:has(.prosemirror-editor ul > li:nth-child(5):last-child) .prosemirror-editor ul > li {
+    flex: 0 0 calc((100% - (var(--cards-bordered-per-row) - 1) * 34px) / var(--cards-bordered-per-row));
+    min-width: 0;
+  }
+}
+
+@media (width >= 992px) {
+  .cards-bordered:has(> ul > li:nth-child(5):last-child) > ul,
+  .cards-bordered:has(> ul > li:nth-child(5):last-child) .prosemirror-editor ul,
+  .cards-bordered:has(.prosemirror-editor ul > li:nth-child(5):last-child) .prosemirror-editor ul {
+    --cards-bordered-per-row: 3;
+  }
+}
+
+@media (width >= 1200px) {
+  .cards-bordered:has(> ul > li:nth-child(5):last-child) > ul,
+  .cards-bordered:has(> ul > li:nth-child(5):last-child) .prosemirror-editor ul,
+  .cards-bordered:has(.prosemirror-editor ul > li:nth-child(5):last-child) .prosemirror-editor ul {
+    --cards-bordered-per-row: 5;
+  }
+}
+
+/* dark theme, three image tiles (advancing-science technologies; source row-cols-xl-3 only):
+   one full-width tile per row until 1200px */
+@media (width >= 768px) and (width < 1200px) {
+  body.dark .cards-bordered.cards-bordered-3-up:has(.cards-bordered-card-image) > ul,
+  body.dark .cards-bordered.cards-bordered-3-up:has(.cards-bordered-card-image) .prosemirror-editor ul {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* dark theme, two cards (advancing-science resources; source row-cols-md-2 row-cols-xl-3):
+   third-width tiles, centered, from 1200px */
+@media (width >= 1200px) {
+  body.dark .cards-bordered.cards-bordered-2-up > ul,
+  body.dark .cards-bordered.cards-bordered-2-up .prosemirror-editor ul {
+    grid-template-columns: repeat(2, calc((100% - 2 * 34px) / 3));
+    justify-content: center;
+  }
+}
+
+/* stylelint-enable no-descending-specificity */

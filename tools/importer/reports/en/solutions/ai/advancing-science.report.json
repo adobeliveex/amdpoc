@@ -1,0 +1,21 @@
+{
+  "status": "success",
+  "url": "https://www.amd.com/en/solutions/ai/advancing-science.html",
+  "path": "en/solutions/ai/advancing-science",
+  "timestamp": "2026-12-07T16:59:39.914Z",
+  "title": "Advancing Science",
+  "template": "solutions-detail",
+  "blocks": [
+    "hero-banner",
+    "embed",
+    "carousel-cards",
+    "carousel-cards",
+    "carousel-cards",
+    "cards-bordered",
+    "cards-bordered",
+    "cards-bordered",
+    "cards-feature",
+    "accordion"
+  ],
+  "importScript": "ff9ef684650f"
+}
