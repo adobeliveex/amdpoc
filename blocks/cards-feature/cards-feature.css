@@ -1,0 +1,205 @@
+/* cards-feature: dark feature panels (source .columns.amd-flex-align-stretch + .cmp-container)
+ * values from source computed styles (amd.com/en/solutions/ai.html) */
+.cards-feature > ul,
+.cards-feature .prosemirror-editor ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 26px 34px;
+}
+
+/* card panel: source .cmp-container rgb(17 17 18) + .container-fluid 26px 34px */
+.cards-feature > ul > li,
+.cards-feature .prosemirror-editor ul > li {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 26px 34px;
+  background-color: var(--dark-color);
+  color: var(--text-color);
+  text-align: start;
+}
+
+/* cover image sits inside the panel padding, flush above the eyebrow */
+.cards-feature .cards-feature-card-image {
+  line-height: 0;
+}
+
+.cards-feature .cards-feature-card-image p {
+  margin: 0;
+}
+
+.cards-feature .cards-feature-has-cover .cards-feature-card-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* icon (source .image.icon-sm: 26px, no bottom padding) */
+.cards-feature .cards-feature-has-icon .cards-feature-card-image img {
+  display: block;
+  width: 26px;
+  height: auto;
+}
+
+.cards-feature .cards-feature-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+.cards-feature .cards-feature-card-body p {
+  margin: 0 0 26px;
+  color: var(--text-color);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* eyebrow (source p.text-eyebrow, eyebrow-color-teal) */
+.cards-feature .cards-feature-card-body p.cards-feature-eyebrow {
+  margin: 0 0 16px;
+  color: var(--accent-color);
+  font-family: system-ui, -apple-system, 'Segoe UI', roboto, 'Helvetica Neue', arial, 'Open Sans', 'Liberation Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+/* title (source h4: clamp(1.19rem, 1.061rem + 0.359vw, 1.42rem) / 1.8rem) */
+.cards-feature .cards-feature-title {
+  margin: 0 0 16px;
+  color: var(--text-color);
+  font-family: var(--heading-font-family);
+  font-size: clamp(19.04px, 16.976px + 0.359vw, 22.72px);
+  font-weight: 700;
+  line-height: 28.8px;
+  text-wrap: balance;
+}
+
+.cards-feature .cards-feature-card-body p a:any-link {
+  color: #2899ff;
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.cards-feature .cards-feature-card-body p a:hover {
+  color: #2899ff;
+  text-decoration: underline;
+}
+
+/* CTA pinned to the card bottom so buttons align across a row */
+.cards-feature .cards-feature-card-body p.cards-feature-cta {
+  display: flex;
+  margin: auto 0 26px;
+}
+
+/* outlined teal button (source .btn-teal-border a) */
+main .cards-feature a.button:any-link {
+  box-sizing: border-box;
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  padding: 16px 34px;
+  border: 1px solid var(--accent-color);
+  border-radius: 2px;
+  background: transparent;
+  backdrop-filter: blur(10px);
+  color: #fff;
+  font-family: var(--body-font-family);
+  font-size: clamp(14px, 12.576px + 0.238vw, 16px);
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 70%);
+  white-space: normal;
+}
+
+main .cards-feature a.button:hover,
+main .cards-feature a.button:focus {
+  border-color: var(--accent-color);
+  background: linear-gradient(326deg, #0dcaf0 0%, #008094 58%, #005f6e 100%);
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* fa-angle-right chevron: 0.625em x 1em glyph after a word space; source icon
+ * padding-left is fluid (0 at 600px, 10px at 1440px) */
+main .cards-feature a.button::after {
+  content: '';
+  display: inline-block;
+  width: 0.625em;
+  height: 1em;
+  margin-left: calc(0.26em + clamp(0px, 1.19vw - 7.136px, 10px));
+  vertical-align: -0.125em;
+  background-color: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 512'%3E%3Cpath d='M278.6 256 256 278.6l-160 160-22.6 22.7L28.1 416l22.6-22.6L188.1 256 50.7 118.6 28.1 96l45.3-45.3L96 73.4l160 160z'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+/* source breakpoints: row-cols-md-2 (768), row-cols-lg-3 (992), col-xl-5 (1200) */
+@media (width >= 768px) {
+  .cards-feature.cards-feature-2-up > ul,
+  .cards-feature.cards-feature-2-up .prosemirror-editor ul,
+  .cards-feature.cards-feature-3-up > ul:has(> li:nth-child(4)),
+  .cards-feature.cards-feature-3-up .prosemirror-editor ul:has(> li:nth-child(4)) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (width >= 992px) {
+  .cards-feature.cards-feature-3-up > ul,
+  .cards-feature.cards-feature-3-up .prosemirror-editor ul,
+  .cards-feature.cards-feature-3-up > ul:has(> li:nth-child(4)),
+  .cards-feature.cards-feature-3-up .prosemirror-editor ul:has(> li:nth-child(4)) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (width >= 1200px) {
+  /* two centered cards, each 5/12 of the bootstrap row (34px gutters) */
+  .cards-feature.cards-feature-2-up > ul,
+  .cards-feature.cards-feature-2-up .prosemirror-editor ul {
+    grid-template-columns: repeat(2, calc((100% + 34px) * 5 / 12 - 34px));
+    justify-content: center;
+  }
+}
+
+/* plain option (source silo-ai / advancing-science overview items: .columns row-cols-md-3
+ * with bare text/image columns): no panel fill or padding, rows stack with no extra gap
+ * (the 26px paragraph margin separates them), title and copy keep the base H4/p styles */
+.cards-feature.plain > ul,
+.cards-feature.plain .prosemirror-editor ul {
+  gap: 0 34px;
+}
+
+.cards-feature.plain > ul > li,
+.cards-feature.plain .prosemirror-editor ul > li {
+  padding: 0;
+  background-color: transparent;
+}
+
+/* cover image: source .image padding-bottom 26px above the H4 */
+.cards-feature.plain .cards-feature-has-cover .cards-feature-card-image {
+  margin-bottom: 26px;
+}
+
+/* source row-cols-md-3: three columns from 768px */
+@media (width >= 768px) {
+  /* image-topped items sit in a centered col-md-10 (10/12 of the row, 34px gutters) */
+  .cards-feature.plain:has(.cards-feature-has-cover) {
+    max-width: calc((100% + 34px) * 10 / 12 - 34px);
+    margin-inline: auto;
+  }
+
+  .cards-feature.plain.cards-feature-3-up > ul,
+  .cards-feature.plain.cards-feature-3-up .prosemirror-editor ul,
+  .cards-feature.plain.cards-feature-3-up > ul:has(> li:nth-child(4)),
+  .cards-feature.plain.cards-feature-3-up .prosemirror-editor ul:has(> li:nth-child(4)) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

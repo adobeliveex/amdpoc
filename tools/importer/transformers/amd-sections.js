@@ -5,6 +5,7 @@
  * AMD section transformer.
  * beforeTransform: insert <hr> section breaks (marked for styled sections)
  * afterTransform: add Section Metadata blocks for styled sections.
+ * Generic over payload.template.sections (developer, download, driver-product, solutions).
  */
 
 const MARKER = 'data-excat-section-id';

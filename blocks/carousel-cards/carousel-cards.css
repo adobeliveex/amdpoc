@@ -1,0 +1,364 @@
+/* carousel-cards: multi-card carousel.
+ * Source: amd.com carousel panelcontainer (Glide, teaser-light cards) on /en/solutions/ai.
+ * < 992px: 1 card, 50px peek, full-bleed; 992-1199px: 2 cards, 100px peek, full-bleed;
+ * >= 1200px: 4 cards, arrows outside the track. */
+.carousel-cards {
+  --carousel-cards-per-view: 1;
+  --carousel-cards-gap: 10px;
+  --carousel-cards-card-offset: 4px;
+  --carousel-cards-peek: 50px;
+
+  position: relative;
+  margin-inline: calc(-1 * var(--content-padding));
+  color: #fff;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: start;
+}
+
+.carousel-cards .carousel-cards-slides-container {
+  position: relative;
+}
+
+.carousel-cards .carousel-cards-slides,
+.carousel-cards .carousel-cards-indicators {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.carousel-cards .carousel-cards-slides {
+  display: flex;
+  gap: var(--carousel-cards-gap);
+  padding: 0 var(--carousel-cards-peek) 6px;
+  overflow: scroll clip;
+  scroll-behavior: smooth;
+  scroll-padding-inline: var(--carousel-cards-peek);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.carousel-cards .carousel-cards-slides::-webkit-scrollbar {
+  display: none;
+}
+
+/* the card: source .teaser keeps 4px free on the right of each slide */
+.carousel-cards .carousel-cards-slide {
+  flex: 0 0 calc((100% - (var(--carousel-cards-per-view) - 1) * var(--carousel-cards-gap)) / var(--carousel-cards-per-view) - var(--carousel-cards-card-offset));
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin-inline-end: var(--carousel-cards-card-offset);
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px 0 rgb(0 0 0 / 24%);
+  background-color: rgb(26 26 27 / 80%);
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+
+/* whole card is clickable (source .card.has-link) */
+.carousel-cards .carousel-cards-slide.carousel-cards-linked {
+  cursor: pointer;
+}
+
+.carousel-cards .carousel-cards-slide:hover,
+.carousel-cards .carousel-cards-slide:has(a:focus-visible) {
+  box-shadow: 0 4px 10px 0 rgb(0 0 0 / 24%);
+}
+
+.carousel-cards .carousel-cards-slide.carousel-cards-linked:hover,
+.carousel-cards .carousel-cards-slide.carousel-cards-linked:has(a:focus-visible) {
+  border-color: var(--accent-color);
+}
+
+/* image */
+.carousel-cards .carousel-cards-slide-image {
+  line-height: 0;
+}
+
+.carousel-cards .carousel-cards-slide-image p {
+  margin: 0;
+}
+
+.carousel-cards .carousel-cards-slide-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 3px 3px 0 0;
+}
+
+/* body */
+.carousel-cards .carousel-cards-slide-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  padding: 16px;
+}
+
+.carousel-cards .carousel-cards-slide-content h3 {
+  margin: 0 0 10px;
+  color: #fff;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.carousel-cards .carousel-cards-slide-content h3 a:any-link {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.carousel-cards .carousel-cards-slide-content p {
+  margin: 0 0 10px;
+  color: #fff;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* CTA sits at the card bottom (source .card-links) */
+.carousel-cards .carousel-cards-slide-content p.carousel-cards-cta,
+.carousel-cards .carousel-cards-slide-content .prosemirror-editor:has(.carousel-cards-cta) {
+  display: block;
+  margin-top: auto;
+}
+
+.carousel-cards .carousel-cards-slide-content p.carousel-cards-cta {
+  margin-bottom: 0;
+}
+
+main .carousel-cards .carousel-cards-cta a.button:any-link,
+main .carousel-cards .carousel-cards-cta a:any-link {
+  display: block;
+  margin: 0 0 10px;
+  color: rgb(40 153 255);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 24px;
+  text-decoration: none;
+}
+
+main .carousel-cards .carousel-cards-cta a.button:hover,
+main .carousel-cards .carousel-cards-cta a:hover {
+  color: rgb(40 153 255);
+  text-decoration: underline;
+}
+
+/* card hover underlines the title (source) */
+.carousel-cards .carousel-cards-slide-content h3 a:hover,
+.carousel-cards .carousel-cards-slide.carousel-cards-linked:hover h3 a:any-link {
+  text-decoration: underline;
+}
+
+/* fa-angle-right chevron */
+.carousel-cards .carousel-cards-cta a::after {
+  content: '';
+  display: inline-block;
+  width: 8.75px;
+  height: 14px;
+  margin-left: 4px;
+  background-color: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 512'%3E%3Cpath d='M278.6 256 256 278.6l-160 160-22.6 22.7L28.1 416l22.6-22.6L188.1 256 50.7 118.6 28.1 96l45.3-45.3L96 73.4l160 160z'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+/* prev / next arrows: hidden until 4-up (source renders them 1px below 1200px) */
+.carousel-cards .carousel-cards-navigation-buttons {
+  display: none;
+}
+
+.carousel-cards .carousel-cards-navigation-buttons button {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 40px;
+  height: 84px;
+  margin: 0;
+  padding: 26px 10px;
+  border: 0;
+  border-radius: 2px;
+  box-shadow: 0 8px 16px 0 rgb(0 0 0 / 10%);
+  background-color: rgb(34 34 34 / 30%);
+  color: #fff;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.carousel-cards .carousel-cards-prev {
+  left: -40px;
+}
+
+.carousel-cards .carousel-cards-next {
+  right: -40px;
+}
+
+/* fa-angle-left / fa-angle-right at 32px */
+.carousel-cards .carousel-cards-navigation-buttons button::after {
+  content: '';
+  display: block;
+  width: 20px;
+  height: 32px;
+  background-color: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 512'%3E%3Cpath d='M278.6 256 256 278.6l-160 160-22.6 22.7L28.1 416l22.6-22.6L188.1 256 50.7 118.6 28.1 96l45.3-45.3L96 73.4l160 160z'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+.carousel-cards .carousel-cards-prev::after {
+  transform: scaleX(-1);
+}
+
+/* dots, then pause/play (source .glide-bullets) */
+.carousel-cards .carousel-cards-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  margin: 0;
+  padding: 0 0 26px;
+}
+
+.carousel-cards .carousel-cards-indicators {
+  display: flex;
+  align-items: center;
+}
+
+.carousel-cards .carousel-cards-indicator button {
+  display: block;
+  width: 10px;
+  height: 10px;
+  margin: 0 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 100%;
+  background-color: rgb(173 181 189);
+  opacity: 0.75;
+  cursor: pointer;
+}
+
+.carousel-cards .carousel-cards-indicator button[aria-current='true'] {
+  background-color: rgb(108 117 125);
+  cursor: pointer;
+}
+
+.carousel-cards .carousel-cards-toggle {
+  order: 1;
+  width: 10px;
+  height: 18px;
+  margin: 0 4px;
+  padding: 0 0 2px;
+  border: 0;
+  background: transparent;
+  color: rgb(157 159 162);
+  cursor: pointer;
+}
+
+/* fa-pause glyph, 16px */
+.carousel-cards .carousel-cards-toggle::after {
+  content: '';
+  display: block;
+  width: 10px;
+  height: 16px;
+  background-color: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 512'%3E%3Cpath d='M128 64H0v384h128zm192 0H192v384h128z'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+/* fa-play glyph, 16px */
+.carousel-cards .carousel-cards-toggle.is-paused::after {
+  width: 12px;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 384 512'%3E%3Cpath d='M384 256 0 32v448z'/%3E%3C/svg%3E");
+}
+
+/* all cards fit: no controls */
+.carousel-cards.carousel-cards-static .carousel-cards-navigation-buttons,
+.carousel-cards.carousel-cards-static .carousel-cards-controls {
+  display: none;
+}
+
+/* stylelint-disable no-descending-specificity -- news-card refinements follow the base card
+   rules on purpose; the .prosemirror-editor twins only match in the quick-edit canvas */
+
+/* news cards: a card without a CTA, whose first paragraph is its publish date
+   (e.g. /en/solutions/ai/silo-ai "Latest News"; source .related-content-card).
+   Full-width card in its slide, 5px corners, faint border, date in grey below the teaser */
+.carousel-cards .carousel-cards-slide:not(:has(.carousel-cards-cta)) {
+  flex-basis: calc((100% - (var(--carousel-cards-per-view) - 1) * var(--carousel-cards-gap)) / var(--carousel-cards-per-view));
+  margin-inline-end: 0;
+  border-color: rgb(0 0 0 / 12.5%);
+  border-radius: 5px;
+}
+
+.carousel-cards .carousel-cards-slide:not(:has(.carousel-cards-cta)) .carousel-cards-slide-image img {
+  border-radius: 0;
+}
+
+/* date sits at the card bottom, the teaser directly under the title */
+.carousel-cards .carousel-cards-slide-content:not(:has(.carousel-cards-cta)) > p:first-of-type,
+.carousel-cards .carousel-cards-slide-content:not(:has(.carousel-cards-cta)) > .prosemirror-editor:first-of-type p,
+.carousel-cards .carousel-cards-slide-content:not(:has(.carousel-cards-cta)) > .prosemirror-editor:nth-child(1 of .prosemirror-editor:has(p)) {
+  order: 1;
+  margin-top: auto;
+}
+
+.carousel-cards .carousel-cards-slide-content:not(:has(.carousel-cards-cta)) > p:first-of-type,
+.carousel-cards .carousel-cards-slide-content:not(:has(.carousel-cards-cta)) > .prosemirror-editor:first-of-type p,
+.carousel-cards .carousel-cards-slide-content:not(:has(.carousel-cards-cta)) > .prosemirror-editor:nth-child(1 of .prosemirror-editor:has(p)) p {
+  color: rgb(157 159 162);
+}
+
+/* source news carousels have no autoplay, so no pause/play toggle (carousel-cards.js only
+   autoplays while the toggle is shown) */
+.carousel-cards:not(:has(.carousel-cards-cta)) .carousel-cards-toggle {
+  display: none;
+}
+
+/* stylelint-enable no-descending-specificity */
+
+/* source teaser adds bottom padding under the image and description below 576px */
+@media (width < 576px) {
+  .carousel-cards .carousel-cards-slide-image img {
+    padding-bottom: 10px;
+  }
+
+  .carousel-cards .carousel-cards-slide-content p:not(.carousel-cards-cta) {
+    padding-bottom: 6px;
+  }
+
+  /* news cards: no extra image/paragraph padding, 6px body bottom padding instead */
+  .carousel-cards .carousel-cards-slide:not(:has(.carousel-cards-cta)) .carousel-cards-slide-image img,
+  .carousel-cards .carousel-cards-slide:not(:has(.carousel-cards-cta)) .carousel-cards-slide-content p {
+    padding-bottom: 0;
+  }
+
+  .carousel-cards .carousel-cards-slide:not(:has(.carousel-cards-cta)) .carousel-cards-slide-content {
+    padding-bottom: 6px;
+  }
+}
+
+@media (width >= 992px) {
+  .carousel-cards {
+    --carousel-cards-per-view: 2;
+    --carousel-cards-peek: 100px;
+  }
+}
+
+@media (width >= 1200px) {
+  .carousel-cards {
+    --carousel-cards-per-view: 4;
+    --carousel-cards-peek: 0;
+
+    margin-inline: 0;
+  }
+
+  .carousel-cards .carousel-cards-navigation-buttons {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-cards .carousel-cards-slides {
+    scroll-behavior: auto;
+  }
+}

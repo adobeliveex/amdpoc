@@ -1,0 +1,27 @@
+{
+  "variantName": "embed",
+  "baseBlock": "embed",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "Boilerplate embed: 16:9 responsive iframe for YouTube/Vimeo/Twitter URLs; with a poster image it shows the image with a centred play button and loads the video in place on click.",
+  "contentPattern": "One cell: optional poster image above the video URL (e.g. YouTube watch URL).",
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.amd.com/en/solutions/ai/advancing-science.html",
+  "structure": {
+    "rows": [
+      [
+        "Poster image (optional) + video URL"
+      ]
+    ],
+    "model": "embed: embed_placeholder, embed_placeholderAlt, embed_uri"
+  },
+  "usage": {
+    "description": "Video thumbnail with play button (e.g. advancing-science overview video).",
+    "pagesUsing": [
+      "/en/solutions/ai/advancing-science"
+    ],
+    "reuseCount": 0,
+    "lastUsed": "2026-12-07"
+  },
+  "reuseGuidance": "Use for a single embedded video or social post. The source opens the video in a modal; this block plays it inline in place of the poster."
+}

@@ -2,9 +2,14 @@
   "variantName": "hero-banner",
   "baseBlock": "hero",
   "canonicalModel": "standalone",
-  "visualCharacteristics": "Short full-width photo banner with black left-to-right gradient overlay, left-aligned white H1 and subheading, no CTA.",
-  "contentPattern": "Background image; Title (H1), subheading paragraph, optional CTA",
-  "options": [],
+  "visualCharacteristics": "Short full-width photo banner with black left-to-right gradient overlay, left-aligned white H1 and subheading, no CTA. Optional muted looping background video (poster = background image) with a pause/play toggle bottom-right; no autoplay under prefers-reduced-motion. Option \"centered\": tall band (760px min at >=992px) with the photo covering the whole block, no gradient overlay, centred H2 (or H1) + paragraph in a ~5/12 column (silo-ai \"together we advance_AI\" band).",
+  "contentPattern": "Background image; Title (H1), subheading paragraph, optional CTA; optional background video link (.mp4/.webm); with \"centered\" the text cell holds an H2 + paragraph",
+  "options": [
+    {
+      "class": "centered",
+      "label": "Centered (tall photo band)"
+    }
+  ],
   "memberVariantIds": [],
   "sourceUrl": "https://www.amd.com/en/developer.html",
   "structure": {
@@ -14,19 +19,25 @@
       ],
       [
         "Title (H1), subheading paragraph, optional CTA"
+      ],
+      [
+        "Optional: link to background video file (.mp4/.webm)"
       ]
     ],
-    "model": "hero: image, imageAlt, text"
+    "model": "hero: image, imageAlt, text, video"
   },
   "usage": {
     "description": "Short full-width page-intro banner with a background photo, H1 title and one-line subheading; optional CTA.",
     "pagesUsing": [
       "/en/developer",
       "/en/support/download/drivers",
-      "/en/support/downloads/drivers/graphics/radeon-ai-pro/radeon-ai-pro-r9000-series/amd-radeon-ai-pro-r9600d"
+      "/en/support/downloads/drivers/graphics/radeon-ai-pro/radeon-ai-pro-r9000-series/amd-radeon-ai-pro-r9600d",
+      "/en/solutions/ai",
+      "/en/solutions/ai/advancing-science",
+      "/en/solutions/ai/silo-ai"
     ],
-    "reuseCount": 2,
-    "lastUsed": "2026-11-25"
+    "reuseCount": 5,
+    "lastUsed": "2026-12-07"
   },
   "reuseGuidance": "Use at the top of landing/hub pages. For tall marketing heroes with large media or multiple CTAs, use hero instead."
 }

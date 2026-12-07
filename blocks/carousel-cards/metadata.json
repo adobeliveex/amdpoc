@@ -1,0 +1,31 @@
+{
+  "variantName": "carousel-cards",
+  "baseBlock": "carousel",
+  "canonicalModel": "collection",
+  "visualCharacteristics": "Card carousel: 4 cards per view on desktop (3 / 2 / 1 on smaller screens), advancing one card at a time; each card has an image on top and text below. Prev/next arrows over the track, a pause/play toggle and dot bullets below; autoplay every 9s (off with prefers-reduced-motion, paused on hover/focus).",
+  "contentPattern": "One row per slide: [image (logo/photo)] | [heading (linked title), description, CTA link in its own paragraph].",
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.amd.com/en/solutions/ai.html",
+  "structure": {
+    "rows": [
+      [
+        "Image",
+        "Text: linked heading, description, CTA link"
+      ]
+    ],
+    "note": "One row per slide. Arrows show at >= 1200px; dots and pause/play show whenever cards overflow one view. Autoplay and whole-card click are off in Universal Editor.",
+    "model": "carousel-cards > slide: image, imageAlt, text"
+  },
+  "usage": {
+    "description": "Rotating row of story/teaser cards (e.g. customer success stories).",
+    "pagesUsing": [
+      "/en/solutions/ai",
+      "/en/solutions/ai/advancing-science",
+      "/en/solutions/ai/silo-ai"
+    ],
+    "reuseCount": 2,
+    "lastUsed": "2026-12-07"
+  },
+  "reuseGuidance": "Use for more cards than fit in one row that should rotate (stories, case studies). For full-width image slides use carousel; for a static grid use cards-feature or cards-bordered."
+}

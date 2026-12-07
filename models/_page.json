@@ -23,9 +23,20 @@
           "label": "Keywords"
         },
         {
-          "component": "text",
-          "name": "json-ld",
-          "label": "json-ld"
+          "component": "select",
+          "valueType": "string",
+          "name": "theme",
+          "label": "Theme",
+          "options": [
+            {
+              "name": "Default",
+              "value": ""
+            },
+            {
+              "name": "Dark",
+              "value": "dark"
+            }
+          ]
         }
       ]
     }

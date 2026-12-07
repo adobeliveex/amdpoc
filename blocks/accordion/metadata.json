@@ -1,0 +1,28 @@
+{
+  "variantName": "accordion",
+  "baseBlock": "accordion",
+  "canonicalModel": "collection",
+  "visualCharacteristics": "Boilerplate accordion: stacked details/summary items with a label and chevron; body revealed on click.",
+  "contentPattern": "One row per item: [summary label] | [rich text body].",
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.amd.com/en/solutions/ai/advancing-science.html",
+  "structure": {
+    "rows": [
+      [
+        "Summary",
+        "Text"
+      ]
+    ],
+    "model": "accordion > accordion-item: summary, text"
+  },
+  "usage": {
+    "description": "Collapsible Footnotes disclosure holding an ordered list of footnotes.",
+    "pagesUsing": [
+      "/en/solutions/ai/advancing-science"
+    ],
+    "reuseCount": 0,
+    "lastUsed": "2026-12-07"
+  },
+  "reuseGuidance": "Use for footnotes or FAQ-style disclosures. Section colour (e.g. a dark-grey bar) comes from section styles, not the block."
+}

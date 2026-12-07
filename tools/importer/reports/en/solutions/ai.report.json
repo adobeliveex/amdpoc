@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.amd.com/en/solutions/ai.html",
+  "path": "en/solutions/ai",
+  "timestamp": "2026-12-04T23:57:10.005Z",
+  "title": "AMD AI Solutions | AI Infrastructure",
+  "template": "solutions",
+  "blocks": [
+    "hero-banner",
+    "columns-media",
+    "cards-feature",
+    "cards-feature",
+    "cards-feature",
+    "carousel-cards",
+    "cards-bordered"
+  ],
+  "importScript": "d23f18864385"
+}

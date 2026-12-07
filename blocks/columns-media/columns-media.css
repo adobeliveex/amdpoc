@@ -1,0 +1,306 @@
+/* columns-media: text | image split (source: AMD AI "The Challenge Ahead" band, source columns band with amd-flex-align-middle) */
+
+/* band spacing: source .container-lg pads the band 110px top and bottom at every width.
+   The second selector out-ranks the global "section before a centered section" bottom padding. */
+main > .section.columns-media-container,
+main > .section.columns-media-container:not(.dark-gradient):has(+ .section.centered) {
+  padding-top: 110px;
+  padding-bottom: 110px;
+}
+
+/* rows stack below 1200px (source row-cols-xl-2) */
+.columns-media > .columns-media-row {
+  display: flex;
+  flex-direction: column;
+}
+
+.columns-media > .columns-media-row + .columns-media-row {
+  margin-top: 26px;
+}
+
+/* columns are flex containers so the last child's bottom margin stays inside, as on the source */
+.columns-media .columns-media-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+/* title (source span.impactMedium): two lines, second (authored italic) is teal on its own line.
+   Fluid like the source: 34px/38px up to 576px, 50.77px/52.24px at 1440px, capped at 54px/55px. */
+.columns-media .columns-media-text-col h2 {
+  margin: 0 0 16px;
+  font-family: var(--display-font-family);
+  font-size: clamp(34px, calc(22.83px + 1.94vw), 54px);
+  font-weight: 600;
+  line-height: clamp(38px, calc(28.51px + 1.6474vw), 55px);
+}
+
+.columns-media .columns-media-text-col h2 em {
+  display: block;
+  margin-top: 16px;
+}
+
+.columns-media .columns-media-text-col p {
+  margin: 0 0 26px;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* bullet list sits 10px under the copy (source margin -16px collapsing with the 26px above) */
+.columns-media .columns-media-text-col ul {
+  margin: -16px 0 26px;
+  padding: 0 0 0 32px;
+  list-style: disc;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.columns-media .columns-media-img-col {
+  padding-bottom: 26px;
+  line-height: 0;
+}
+
+.columns-media .columns-media-img-col p {
+  margin: 0;
+}
+
+/* eyebrow: the paragraph right before the title (source p.text-eyebrow) */
+.columns-media .columns-media-text-col p:has(+ h2),
+.columns-media .columns-media-text-col .prosemirror-editor:has(+ .prosemirror-editor h2) p {
+  margin: 0 0 16px;
+  color: var(--accent-color);
+  font-family: system-ui, -apple-system, 'Segoe UI', roboto, 'Helvetica Neue', arial, 'Open Sans', 'Liberation Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.7px;
+  line-height: 20px;
+  text-transform: uppercase;
+}
+
+.columns-media .columns-media-img-col img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (width >= 1200px) {
+  .columns-media > .columns-media-row {
+    flex-direction: row;
+    align-items: center;
+    gap: 34px;
+  }
+
+  .columns-media .columns-media-col {
+    flex: 1 1 0;
+  }
+}
+
+/* ------------------------------------------------------------------
+ * shared by the full-bleed and narrow-image options (source silo-ai rows)
+ * ------------------------------------------------------------------ */
+
+/* source text h3: clamp(1.25rem, 1.054rem + 0.546vw, 1.6rem) / 2rem */
+.columns-media:is(.full-bleed, .narrow-image) .columns-media-text-col h3 {
+  margin: 0 0 16px;
+  font-family: var(--heading-font-family);
+  font-size: clamp(20px, calc(16.864px + 0.546vw), 25.6px);
+  font-weight: 700;
+  line-height: 32px;
+  text-wrap: balance;
+}
+
+/* source text h2: clamp(1.4rem, 1.176rem + 0.624vw, 1.8rem), line height clamp(2.1rem, …, 2.4rem) */
+.columns-media:is(.full-bleed, .narrow-image) .columns-media-text-col h2 {
+  margin: 0 0 16px;
+  font-family: var(--heading-font-family);
+  font-size: clamp(22.4px, calc(18.816px + 0.624vw), 28.8px);
+  font-weight: 700;
+  line-height: clamp(33.6px, calc(30.256px + 0.582vw), 38.4px);
+  text-wrap: balance;
+}
+
+/* CTA (source btn-Primary-White): white outline, inverts on hover, angle-right chevron */
+main .columns-media:is(.full-bleed, .narrow-image) .button-container {
+  display: flex;
+  margin: 0 0 26px;
+}
+
+main .columns-media:is(.full-bleed, .narrow-image) a.button:any-link {
+  box-sizing: border-box;
+  display: inline-block;
+  max-width: 100%;
+  margin: 1px 0 1px 1px;
+  border: 1px solid #fff;
+  border-radius: 2px;
+  padding: 16px 34px;
+  background: transparent;
+  color: #fff;
+  font-family: var(--body-font-family);
+  font-size: clamp(14px, calc(12.576px + 0.238vw), 16px);
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+  text-wrap: pretty;
+}
+
+/* source icon: a 0.625em glyph after a word space, padded clamp(0rem, -0.446rem + 1.19vw, 0.625rem) */
+main .columns-media:is(.full-bleed, .narrow-image) a.button:any-link::after {
+  content: '';
+  display: inline-block;
+  width: 0.4375em;
+  height: 0.4375em;
+  margin: 0 1px 2px calc(0.25em + clamp(0px, calc(-7.136px + 1.19vw), 10px));
+  border-top: 2px solid currentcolor;
+  border-right: 2px solid currentcolor;
+  transform: rotate(45deg);
+}
+
+main .columns-media:is(.full-bleed, .narrow-image) a.button:hover,
+main .columns-media:is(.full-bleed, .narrow-image) a.button:focus {
+  background: #fff;
+  color: #000;
+  text-decoration: none;
+}
+
+/* ------------------------------------------------------------------
+ * narrow-image option (source silo-ai Compute to Impact / Enterprise AI Reference Stack):
+ * a col-md-10 panel on the fixed short teal bottom-glow background, 26px 34px inside,
+ * holding a col-md-5 image beside col-md-7 left-aligned text (also in centered sections)
+ * ------------------------------------------------------------------ */
+
+/* band spacing: 56px band padding plus the AMD divider spacers around the panel
+   (default divider 32px mobile / 52px desktop; large divider 52px / 72.5px when the panel
+   is the band's only content). :not(.dark-gradient) out-ranks the band rule above. */
+main > .section.columns-media-container:has(.columns-media.narrow-image):not(.dark-gradient) {
+  padding-top: calc(56px + clamp(32px, calc(24.96px + 1.878vw), 52px));
+  padding-bottom: calc(56px + clamp(32px, calc(24.96px + 1.878vw), 52px));
+}
+
+main > .section.columns-media-container:has(.columns-media.narrow-image):not(.dark-gradient, :has(.default-content-wrapper)) {
+  padding-top: calc(56px + clamp(52px, calc(44.78px + 1.925vw), 72.5px));
+  padding-bottom: calc(56px + clamp(52px, calc(44.78px + 1.925vw), 72.5px));
+}
+
+main > .section > * + .columns-media-wrapper:has(.columns-media.narrow-image) {
+  margin-top: clamp(32px, calc(24.96px + 1.878vw), 52px);
+}
+
+/* source: short-teal-bottom-glow-background.jpg, cover + fixed to the viewport
+   (a bottom-centre teal glow fading to black at the top), redrawn as a gradient */
+.columns-media.narrow-image {
+  box-sizing: border-box;
+  padding: 26px 34px;
+  background:
+    radial-gradient(
+      ellipse 215% 100% at 50% 100%,
+      rgb(0 103 110) 0%,
+      rgb(0 89 98) 10%,
+      rgb(0 75 86) 20%,
+      rgb(0 57 67) 40%,
+      rgb(0 37 45) 60%,
+      rgb(0 17 24) 80%,
+      rgb(0 4 5) 100%
+    )
+    fixed;
+  text-align: start;
+}
+
+.columns-media.narrow-image > .columns-media-row {
+  gap: 26px;
+}
+
+.columns-media.narrow-image .columns-media-col {
+  justify-content: flex-start;
+}
+
+.columns-media.narrow-image .columns-media-img-col {
+  padding-bottom: 0;
+}
+
+@media (width >= 768px) {
+  .columns-media.narrow-image {
+    width: calc((100% + 34px) * 10 / 12 - 34px);
+    margin-inline: auto;
+  }
+
+  .columns-media.narrow-image > .columns-media-row {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 34px;
+  }
+
+  .columns-media.narrow-image .columns-media-img-col {
+    flex: 0 0 calc((100% + 34px) * 5 / 12 - 34px);
+  }
+
+  .columns-media.narrow-image .columns-media-text-col {
+    flex: 1 1 0;
+  }
+}
+
+/* ------------------------------------------------------------------
+ * full-bleed option (source silo-ai World-Class AI Lab / AI Platforms slabs):
+ * the image is a viewport-wide composite (photo half fading into black) with the
+ * text laid over its black half; on mobile the photo half sits above the text
+ * ------------------------------------------------------------------ */
+
+/* the slabs sit edge to edge with the neighbouring bands */
+main > .section.columns-media-container:has(.columns-media.full-bleed):not(.dark-gradient) {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+main > .section:has(.columns-media.full-bleed) {
+  overflow-x: clip;
+}
+
+/* mobile: photo first (source mobile rendition 375 x 243.8), then text in 56px padding */
+.columns-media.full-bleed .columns-media-img-col {
+  order: -1;
+  margin-inline: calc(50% - 50vw);
+  padding-bottom: 0;
+}
+
+.columns-media.full-bleed .columns-media-img-col img {
+  aspect-ratio: 375 / 243.8;
+  object-fit: cover;
+  object-position: left center;
+}
+
+.columns-media.full-bleed > .columns-media-row:not(.columns-media-img-first) .columns-media-img-col img {
+  object-position: right center;
+}
+
+.columns-media.full-bleed .columns-media-text-col {
+  justify-content: flex-start;
+  padding: 56px 0;
+}
+
+@media (width >= 1200px) {
+  /* the image spans the viewport at its own ratio and sets the slab height (1440 x 450);
+     the text column (half the row) is centred on it, on the side opposite the photo */
+  .columns-media.full-bleed > .columns-media-row {
+    display: block;
+    position: relative;
+  }
+
+  .columns-media.full-bleed .columns-media-img-col img {
+    aspect-ratio: auto;
+  }
+
+  .columns-media.full-bleed .columns-media-text-col {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: calc(50% - 17px);
+    transform: translateY(-50%);
+  }
+
+  .columns-media.full-bleed > .columns-media-row:not(.columns-media-img-first) .columns-media-text-col {
+    right: auto;
+    left: 0;
+  }
+}

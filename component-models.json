@@ -20,6 +20,22 @@
         "name": "keywords",
         "multi": true,
         "label": "Keywords"
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "theme",
+        "label": "Theme",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "Dark",
+            "value": "dark"
+          }
+        ]
       }
     ]
   },
@@ -164,6 +180,34 @@
           {
             "name": "Compact Spacing",
             "value": "compact"
+          },
+          {
+            "name": "Dark Grey Band",
+            "value": "dark-grey"
+          },
+          {
+            "name": "Background: Abstract Shapes",
+            "value": "bg-abstract"
+          },
+          {
+            "name": "Background: Teal Glow",
+            "value": "bg-teal-glow"
+          },
+          {
+            "name": "Background: Space",
+            "value": "bg-space"
+          },
+          {
+            "name": "Background: Teal Bottom Glow",
+            "value": "bg-teal-bottom-glow"
+          },
+          {
+            "name": "Background: Solutions",
+            "value": "bg-solutions"
+          },
+          {
+            "name": "Background: Silo AI",
+            "value": "bg-silo"
           }
         ]
       }
@@ -254,6 +298,54 @@
     ]
   },
   {
+    "id": "cards-feature",
+    "fields": [
+      {
+        "component": "select",
+        "name": "classes",
+        "value": "",
+        "label": "Options",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "Plain (no panel)",
+            "value": "plain"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cards-feature-card",
+    "fields": [
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "image",
+        "label": "Image or Icon",
+        "multi": false,
+        "description": "Optional. Leave empty for a text-only panel. SVGs or images up to 128px wide show as a small icon; larger images show as a full-width cover."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "imageAlt",
+        "label": "Alt"
+      },
+      {
+        "component": "richtext",
+        "name": "text",
+        "value": "",
+        "label": "Text",
+        "valueType": "string",
+        "description": "Eyebrow paragraph, then a heading (H3), description, and optionally a CTA link alone in the last paragraph (renders as a button)."
+      }
+    ]
+  },
+  {
     "id": "card",
     "fields": [
       {
@@ -275,6 +367,34 @@
         "value": "",
         "label": "Text",
         "valueType": "string"
+      }
+    ]
+  },
+  {
+    "id": "carousel-cards-slide",
+    "fields": [
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "image",
+        "label": "Image",
+        "multi": false,
+        "description": "Card image (16:9)."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "imageAlt",
+        "value": "",
+        "label": "Alt"
+      },
+      {
+        "component": "richtext",
+        "name": "text",
+        "value": "",
+        "label": "Text",
+        "valueType": "string",
+        "description": "Heading (H3), ideally linked: the link makes the whole card clickable. Then a description and a CTA link alone in the last paragraph."
       }
     ]
   },
@@ -358,6 +478,45 @@
         "name": "rows",
         "value": "",
         "label": "Rows"
+      }
+    ]
+  },
+  {
+    "id": "columns-media",
+    "fields": [
+      {
+        "component": "text",
+        "valueType": "number",
+        "name": "columns",
+        "value": "",
+        "label": "Columns"
+      },
+      {
+        "component": "text",
+        "valueType": "number",
+        "name": "rows",
+        "value": "",
+        "label": "Rows"
+      },
+      {
+        "component": "select",
+        "name": "classes",
+        "value": "",
+        "label": "Options",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "Narrow image (1/3)",
+            "value": "narrow-image"
+          },
+          {
+            "name": "Full-bleed image",
+            "value": "full-bleed"
+          }
+        ]
       }
     ]
   },
@@ -522,6 +681,29 @@
         "value": "",
         "label": "Text",
         "valueType": "string"
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "video",
+        "label": "Background Video (optional)",
+        "description": "Optional looping background video (e.g. .mp4 in DAM). The image is used as its poster."
+      },
+      {
+        "component": "select",
+        "name": "classes",
+        "value": "",
+        "label": "Options",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "Centered (tall photo band)",
+            "value": "centered"
+          }
+        ]
       }
     ]
   },
