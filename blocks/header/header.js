@@ -1,6 +1,11 @@
 // breakpoint where the full horizontal header is shown (source collapses below 1200px)
 const isDesktop = window.matchMedia('(width >= 1200px)');
 
+// header images shipped in /icons (logo + toolbar icons)
+const BRAND_LOGO = 'amd-header-logo.svg';
+const NAV_ICONS = [BRAND_LOGO, 'icon-user.svg', 'icon-globe.svg', 'icon-search.svg', 'icon-cart.svg', 'empty-cart-icon.svg'];
+const codeIcon = (name) => `${window.hlx?.codeBasePath || ''}/icons/${name}`;
+
 let idCounter = 0;
 const nextId = (prefix) => {
   idCounter += 1;
@@ -21,8 +26,34 @@ async function fetchNav() {
   // fragment image paths are relative to the fragment itself, not to the current page
   wrapper.querySelectorAll('img[src]').forEach((img) => {
     img.src = new URL(img.getAttribute('src'), resp.url).href;
+    // the logo and toolbar icons ship with the site code (/icons), so they render the same in
+    // the local preview, Universal Editor (AEM author) and the published site
+    const name = new URL(img.src).pathname.split('/').pop();
+    if (NAV_ICONS.includes(name)) img.src = codeIcon(name);
   });
   return wrapper;
+}
+
+/**
+ * Brand link: the authored logo image, or the code logo when the authored brand has none.
+ * In AEM (Universal Editor) a paragraph holding only a linked image is stored as a button
+ * component, so the brand arrives as a plain "AMD Logo" text link.
+ * @param {Element} brand the brand section
+ */
+function decorateBrand(brand) {
+  brand.querySelectorAll('a').forEach((a) => {
+    if (!a.querySelector('img')) {
+      const img = document.createElement('img');
+      img.src = codeIcon(BRAND_LOGO);
+      img.alt = a.textContent.trim() || 'AMD Logo';
+      img.width = 140;
+      img.height = 33;
+      a.replaceChildren(img);
+      a.classList.remove('button', 'primary', 'secondary');
+      a.closest('.button-container')?.classList.remove('button-container');
+    }
+    a.setAttribute('aria-label', a.querySelector('img')?.alt || 'Home');
+  });
 }
 
 /** Text of the first <p> (or the node itself) of a list item, ignoring nested lists. */
@@ -305,7 +336,7 @@ export default async function decorate(block) {
 
   const brand = sections[0] || document.createElement('div');
   brand.className = 'nav-brand';
-  brand.querySelectorAll('a').forEach((a) => a.setAttribute('aria-label', a.querySelector('img')?.alt || 'Home'));
+  decorateBrand(brand);
 
   nav.append(hamburger, brand);
   if (sections[1]) nav.append(buildSections(sections[1], nav));
