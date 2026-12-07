@@ -659,6 +659,17 @@
     ]
   },
   {
+    "id": "hero-banner-cf",
+    "fields": [
+      {
+        "component": "aem-content-fragment",
+        "valueType": "string",
+        "name": "reference",
+        "label": "Hero Banner Content Fragment"
+      }
+    ]
+  },
+  {
     "id": "hero-banner",
     "fields": [
       {
@@ -1021,6 +1032,39 @@
         "value": "",
         "label": "Content",
         "valueType": "string"
+      }
+    ]
+  },
+  {
+    "id": "validfield",
+    "fields": [
+      {
+        "component": "text",
+        "name": "fieldName",
+        "value": "",
+        "label": "Field Name",
+        "valueType": "string"
+      },
+      {
+        "component": "select",
+        "name": "rule",
+        "value": "email",
+        "label": "Validation Rule",
+        "valueType": "string",
+        "options": [
+          {
+            "name": "Email",
+            "value": "email"
+          },
+          {
+            "name": "Zip Code",
+            "value": "zip"
+          },
+          {
+            "name": "SSN",
+            "value": "ssn"
+          }
+        ]
       }
     ]
   },

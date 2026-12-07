@@ -36,7 +36,9 @@
       "driver-selector",
       "accordion-drivers",
       "accordion-specs",
-      "note"
+      "note",
+      "validfield",
+      "hero-banner-cf"
     ]
   },
   {

@@ -1,0 +1,307 @@
+/* hero-banner-cf: values measured on https://www.amd.com/en/developer.html (heroExpressive) */
+
+/* full-bleed: the banner spans the viewport, its content is capped at 1600px */
+main > .section > .hero-banner-cf-wrapper {
+  max-width: 100%;
+  padding: 0;
+}
+
+.hero-banner-cf {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #000;
+  color: var(--light-color);
+}
+
+/* left-to-right black gradient overlay (source .bkgGradient) */
+.hero-banner-cf::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgb(0 0 0 / 90%) 2%, rgb(0 0 0 / 0%) 54%, rgb(0 0 0 / 0%) 100%);
+}
+
+/* background image; below 576px the source swaps to a portrait crop that
+   sits on top and fades into black, approximated here with the one image */
+.hero-banner-cf > .hero-banner-cf-media {
+  position: absolute;
+  inset: 0 0 38%;
+  z-index: -2;
+}
+
+.hero-banner-cf > .hero-banner-cf-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(0 0 0 / 0%) 55%, rgb(0 0 0 / 100%) 100%);
+}
+
+.hero-banner-cf > .hero-banner-cf-media > div,
+.hero-banner-cf > .hero-banner-cf-media p,
+.hero-banner-cf > .hero-banner-cf-media picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+.hero-banner-cf > .hero-banner-cf-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 75% 50%;
+}
+
+/* content: container-lg (max 1600px, 26px / 90px side padding) + hero-content row */
+.hero-banner-cf > .hero-banner-cf-content {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  max-width: 1600px;
+  min-height: 566px;
+  margin: 0 auto;
+  padding: 0 26px 26px;
+  box-sizing: border-box;
+}
+
+.hero-banner-cf > .hero-banner-cf-content > div {
+  flex: 0 0 auto;
+  width: 100%;
+}
+
+.hero-banner-cf > .hero-banner-cf-content h1 {
+  margin: 0 0 16px;
+  font-family: var(--display-font-family);
+  font-size: clamp(2rem, 1.1692rem + 2.3077vw, 2.6rem);
+  font-weight: 500;
+  line-height: clamp(2.2rem, 1.3692rem + 2.3077vw, 2.8rem);
+  color: var(--light-color);
+  text-wrap: balance;
+  text-shadow: rgb(0 0 0) 0 0 20px, rgb(0 0 0) 0 0 4px, rgb(0 0 0) 0 0 1px;
+}
+
+.hero-banner-cf > .hero-banner-cf-content p:not(.button-container) {
+  margin: 0 0 26px;
+  padding: 0;
+  font-size: 20.32px;
+  font-weight: 500;
+  line-height: 27.2px;
+  color: var(--light-color);
+  text-wrap: balance;
+  text-shadow: rgb(0 0 0) 0 0 20px, rgb(0 0 0) 0 0 4px, rgb(0 0 0) 0 0 1px;
+}
+
+@media (width >= 576px) {
+  .hero-banner-cf > .hero-banner-cf-media {
+    bottom: 0;
+  }
+
+  .hero-banner-cf > .hero-banner-cf-media::after {
+    content: none;
+  }
+
+  .hero-banner-cf > .hero-banner-cf-media img {
+    object-position: 50% 50%;
+  }
+
+  .hero-banner-cf > .hero-banner-cf-content {
+    align-items: center;
+    min-height: 470px;
+    padding-top: 224px;
+  }
+
+  .hero-banner-cf > .hero-banner-cf-content > div {
+    width: calc(66.6667% - 11.3333px);
+  }
+}
+
+@media (width >= 768px) {
+  .hero-banner-cf > .hero-banner-cf-content {
+    min-height: 342px;
+    padding-top: 16px;
+  }
+
+  .hero-banner-cf > .hero-banner-cf-content > div {
+    width: calc(58.3333% - 14.1667px);
+  }
+
+  .hero-banner-cf > .hero-banner-cf-content p:not(.button-container) {
+    padding-bottom: 16px;
+  }
+}
+
+@media (width >= 992px) {
+  .hero-banner-cf > .hero-banner-cf-content {
+    padding-right: 90px;
+    padding-left: 90px;
+  }
+}
+
+@media (width >= 1200px) {
+  .hero-banner-cf > .hero-banner-cf-content {
+    padding-left: 180px;
+  }
+
+  .hero-banner-cf > .hero-banner-cf-content > div {
+    width: calc(50% - 17px);
+  }
+}
+
+/* Compact hero (source heroBasic; measured on https://www.amd.com/en/support/download/drivers.html
+   and the driver product pages): when the text cell holds only the title the banner is content-height, has no gradient overlay and a full-width title */
+.hero-banner-cf.hero-banner-cf-compact::before {
+  content: none;
+}
+
+.hero-banner-cf.hero-banner-cf-compact > .hero-banner-cf-media {
+  bottom: 0;
+}
+
+.hero-banner-cf.hero-banner-cf-compact > .hero-banner-cf-media::after {
+  content: none;
+}
+
+.hero-banner-cf.hero-banner-cf-compact > .hero-banner-cf-media img {
+  object-position: 50% 50%;
+}
+
+.hero-banner-cf.hero-banner-cf-compact > .hero-banner-cf-content {
+  display: block;
+  min-height: 0;
+  padding: 26px;
+}
+
+.hero-banner-cf.hero-banner-cf-compact > .hero-banner-cf-content > div {
+  width: 100%;
+}
+
+.hero-banner-cf.hero-banner-cf-compact > .hero-banner-cf-content h1 {
+  margin: 0;
+}
+
+@media (width >= 992px) {
+  .hero-banner-cf.hero-banner-cf-compact > .hero-banner-cf-content {
+    padding-right: 90px;
+    padding-left: 90px;
+  }
+}
+
+/* optional background video (source heroExpressive .cmp-container__video):
+   muted loop over the poster image, revealed once it plays */
+.hero-banner-cf > .hero-banner-cf-media > video.hero-banner-cf-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.hero-banner-cf.hero-banner-cf-video-playing > .hero-banner-cf-media > video.hero-banner-cf-video {
+  opacity: 1;
+}
+
+/* pause/play toggle (source .video_pause): 48px ring, 1.3rem from the
+   bottom-right corner at every width, Font Awesome sharp-solid glyph 16px */
+.hero-banner-cf > .hero-banner-cf-video-toggle {
+  position: absolute;
+  right: 20.8px;
+  bottom: 20.8px;
+  z-index: 2;
+  box-sizing: border-box;
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  padding: 1px 6px;
+  border: 2px solid rgb(116 117 121 / 70%);
+  border-radius: 50%;
+  background: transparent;
+  color: rgb(116 117 121);
+  cursor: pointer;
+}
+
+/* pause glyph (fa-pause): two 4px bars, 2px apart, 10px x 12px */
+.hero-banner-cf > .hero-banner-cf-video-toggle::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  width: 10px;
+  height: 12px;
+  margin: auto;
+  border-inline: 4px solid currentcolor;
+}
+
+/* play glyph (fa-play): 12px x 14px triangle */
+.hero-banner-cf > .hero-banner-cf-video-toggle.is-paused::after {
+  width: 0;
+  height: 0;
+  border-width: 7px 0 7px 12px;
+  border-style: solid;
+  border-color: transparent transparent transparent currentcolor;
+}
+
+.hero-banner-cf > .hero-banner-cf-video-toggle:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-banner-cf > .hero-banner-cf-media > video.hero-banner-cf-video {
+    transition: none;
+  }
+}
+
+/* video hero (source heroExpressive with .cmp-container__video, measured on
+   https://www.amd.com/en/solutions/ai.html): the video covers the whole banner
+   at every width, so on phones the text flows from the top instead of sitting
+   under a portrait image, and below 768px the overlay is a top-down fade
+   (source .bkgGradientMobile) */
+@media (width < 768px) {
+  .hero-banner-cf.hero-banner-cf-has-video::before {
+    background: linear-gradient(180deg, rgb(0 0 0 / 75%) 0%, rgb(0 0 0 / 0%) 100%);
+  }
+}
+
+@media (width < 576px) {
+  .hero-banner-cf.hero-banner-cf-has-video > .hero-banner-cf-media {
+    bottom: 0;
+  }
+
+  .hero-banner-cf.hero-banner-cf-has-video > .hero-banner-cf-media::after {
+    content: none;
+  }
+
+  .hero-banner-cf.hero-banner-cf-has-video > .hero-banner-cf-media img {
+    object-position: 50% 50%;
+  }
+
+  .hero-banner-cf.hero-banner-cf-has-video > .hero-banner-cf-content {
+    align-items: flex-start;
+    min-height: 0;
+  }
+}
+
+/* eyebrow above the H1 (source .pre-title) */
+.hero-banner-cf > .hero-banner-cf-content p.hero-banner-cf-eyebrow:not(.button-container) {
+  margin: 0 0 10px;
+  padding: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', roboto, 'Helvetica Neue', arial, 'Open Sans', 'Liberation Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  text-wrap: wrap;
+}
+
+@media (width >= 768px) {
+  .hero-banner-cf > .hero-banner-cf-content p.hero-banner-cf-eyebrow:not(.button-container) {
+    padding-bottom: 16px;
+  }
+}

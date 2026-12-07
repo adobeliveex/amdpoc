@@ -474,6 +474,21 @@
           }
         },
         {
+          "title": "Hero Banner (Content Fragment)",
+          "id": "hero-banner-cf",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Hero Banner CF",
+                  "model": "hero-banner-cf"
+                }
+              }
+            }
+          }
+        },
+        {
           "title": "Hero Banner",
           "id": "hero-banner",
           "plugins": {
@@ -679,6 +694,23 @@
                   "model": "tabs-item",
                   "title": "Tab Name",
                   "content_headingType": "h3"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Valid Field",
+          "id": "validfield",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Validfield",
+                  "model": "validfield",
+                  "fieldName": "Email",
+                  "rule": "email"
                 }
               }
             }

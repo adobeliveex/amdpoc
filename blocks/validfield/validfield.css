@@ -1,0 +1,23 @@
+.validfield .validfield-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 400px;
+}
+
+.validfield input {
+  padding: 8px;
+  font-size: inherit;
+  border: 1px solid #767676;
+  border-radius: 4px;
+}
+
+.validfield input[aria-invalid='true'] {
+  border-color: #c00;
+}
+
+.validfield .validfield-error {
+  margin: 0;
+  color: #c00;
+  font-size: 0.875em;
+}
