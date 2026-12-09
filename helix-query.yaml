@@ -1,0 +1,10 @@
+indices:
+  default:
+    target: /query-index.json
+    properties:
+      title:
+        select: head > title
+        value: textContent(el)
+      description:
+        select: head > meta[name="description"]
+        value: attribute(el, "content")
