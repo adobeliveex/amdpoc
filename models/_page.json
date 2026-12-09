@@ -46,8 +46,9 @@
         {
           "component": "aem-tag",
           "valueType": "string",
-          "name": "cq:tags",
-          "label": "Tags",
+          "name": "custom-tags",
+          "label": "Custom Tags",
+          "description": "Select tags for custom page metadata. Existing page tags are not copied.",
           "multi": true
         },
         {

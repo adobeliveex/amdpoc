@@ -27,6 +27,18 @@ npm i
 npm run lint
 ```
 
+## Custom page tags
+
+The page metadata model exposes **Custom Tags**, stored separately as
+`custom-tags`. This replaces the `cq:tags` picker in Universal Editor but
+does not migrate or delete existing `cq:tags` values. Those existing tags may
+still be emitted as `cq-tags` metadata.
+
+After deploying the model, select multiple tags, reopen the page properties,
+and verify they persist. Preview the page and inspect the delivered HTML for
+`<meta name="custom-tags" content="...">`; custom tag picker persistence and
+metadata serialization must be verified on the connected AEM environment.
+
 ## Local development
 
 1. Create a new repository based on the `aem-block-collection` template and add a mountpoint in the `fstab.yaml`
