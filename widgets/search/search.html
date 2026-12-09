@@ -1,0 +1,95 @@
+<atomic-search-interface class="search-interface" reflect-state-in-url="true" language="en"
+  fields-to-include='["amd_result_type","amd_release_date","amd_lang","amd_result_image","description","amd_cta_link","amd_is_external_link","amd_category","amd_product_category","amd_product_type","amd_product_brand","amd_document_type","amd_support_article_type"]'>
+  <atomic-search-layout>
+    <atomic-layout-section section="search">
+      <atomic-search-box minimum-query-length="1"></atomic-search-box>
+    </atomic-layout-section>
+    <atomic-layout-section section="facets">
+      <atomic-facet field="amd_result_type" label="Content Type" number-of-values="8" with-search="true"></atomic-facet>
+      <atomic-facet field="amd_product_category" label="Product Category" number-of-values="8" is-collapsed="true"></atomic-facet>
+      <atomic-facet field="amd_category" label="Category" number-of-values="8" is-collapsed="true"></atomic-facet>
+      <atomic-timeframe-facet field="amd_release_date" label="Release Date" with-date-picker="true" is-collapsed="true">
+        <atomic-timeframe unit="year" amount="1" period="past"></atomic-timeframe>
+        <atomic-timeframe unit="year" amount="3" period="past"></atomic-timeframe>
+        <atomic-timeframe unit="year" amount="5" period="past"></atomic-timeframe>
+      </atomic-timeframe-facet>
+    </atomic-layout-section>
+    <atomic-layout-section section="main">
+      <atomic-layout-section section="status">
+        <atomic-breadbox></atomic-breadbox>
+        <atomic-query-summary></atomic-query-summary>
+        <atomic-refine-toggle></atomic-refine-toggle>
+        <atomic-sort-dropdown>
+          <atomic-sort-expression label="Relevance" expression="relevancy"></atomic-sort-expression>
+          <atomic-sort-expression label="Newest" expression="date descending"></atomic-sort-expression>
+          <atomic-sort-expression label="Oldest" expression="date ascending"></atomic-sort-expression>
+        </atomic-sort-dropdown>
+        <atomic-results-per-page initial-choice="12" choices-displayed="12,24,48,96"></atomic-results-per-page>
+        <atomic-did-you-mean></atomic-did-you-mean>
+      </atomic-layout-section>
+      <atomic-layout-section section="results">
+        <atomic-result-list class="results-list" display="list" image-size="icon">
+          <atomic-result-template>
+            <template>
+              <style>
+                .field { display: inline-flex; margin-right: 1rem; font-size: 0.875rem; }
+                .field-label { font-weight: bold; margin-right: 0.25rem; }
+              </style>
+              <atomic-result-section-visual image-size="icon">
+                <atomic-result-icon></atomic-result-icon>
+              </atomic-result-section-visual>
+              <atomic-result-section-title>
+                <atomic-field-condition must-match-amd_is_external_link="true">
+                  <atomic-result-link>
+                    <a slot="attributes" target="_blank"></a>
+                  </atomic-result-link>
+                </atomic-field-condition>
+                <atomic-field-condition must-not-match-amd_is_external_link="true">
+                  <atomic-result-link></atomic-result-link>
+                </atomic-field-condition>
+              </atomic-result-section-title>
+              <atomic-result-section-title-metadata>
+                <atomic-result-date field="amd_release_date" format="MMMM D, YYYY"></atomic-result-date>
+              </atomic-result-section-title-metadata>
+              <atomic-result-section-excerpt>
+                <atomic-field-condition if-defined="description">
+                  <atomic-result-text field="description"></atomic-result-text>
+                </atomic-field-condition>
+                <atomic-field-condition if-not-defined="description">
+                  <atomic-result-text field="excerpt"></atomic-result-text>
+                </atomic-field-condition>
+              </atomic-result-section-excerpt>
+              <atomic-result-section-bottom-metadata>
+                <atomic-field-condition if-defined="amd_result_type">
+                  <span class="field"><span class="field-label">Type:</span><atomic-result-text field="amd_result_type"></atomic-result-text></span>
+                </atomic-field-condition>
+              </atomic-result-section-bottom-metadata>
+            </template>
+          </atomic-result-template>
+        </atomic-result-list>
+        <atomic-result-list class="results-grid" display="grid" image-size="large">
+          <atomic-result-template>
+            <template>
+              <atomic-result-section-visual>
+                <atomic-result-link>
+                  <atomic-result-image field="amd_result_image"></atomic-result-image>
+                </atomic-result-link>
+              </atomic-result-section-visual>
+              <atomic-result-section-title>
+                <atomic-result-link></atomic-result-link>
+              </atomic-result-section-title>
+              <atomic-result-section-excerpt>
+                <atomic-result-text field="description"></atomic-result-text>
+              </atomic-result-section-excerpt>
+            </template>
+          </atomic-result-template>
+        </atomic-result-list>
+        <atomic-query-error></atomic-query-error>
+        <atomic-no-results></atomic-no-results>
+      </atomic-layout-section>
+      <atomic-layout-section section="pagination">
+        <atomic-pager></atomic-pager>
+      </atomic-layout-section>
+    </atomic-layout-section>
+  </atomic-search-layout>
+</atomic-search-interface>

@@ -1,4 +1,5 @@
 import {
+  buildBlock,
   loadHeader,
   loadFooter,
   decorateIcons,
@@ -70,12 +71,35 @@ function autolinkModals(doc) {
 }
 
 /**
+ * Turns links to `/widgets/<name>/<name>.html` into `widget` blocks. A link alone in its
+ * paragraph replaces the paragraph.
+ * @param {Element} main The container element
+ */
+function buildWidgetAutoBlocks(main) {
+  main.querySelectorAll('a[href*="/widgets/"]').forEach((link) => {
+    if (link.closest('.widget')) return;
+    try {
+      if (!/^\/widgets\/.+\.html$/.test(new URL(link.href).pathname)) return;
+    } catch {
+      return;
+    }
+    const widget = buildBlock('widget', { elems: [link.cloneNode(true)] });
+    const p = link.closest('p');
+    if (p && p.querySelectorAll('a').length === 1 && p.textContent.trim() === link.textContent.trim()) {
+      p.replaceWith(widget);
+    } else {
+      link.replaceWith(widget);
+    }
+  });
+}
+
+/**
  * Builds all synthetic blocks in a container element.
  * @param {Element} main The container element
  */
-function buildAutoBlocks() {
+function buildAutoBlocks(main) {
   try {
-    // TODO: add auto block, if needed
+    buildWidgetAutoBlocks(main);
   } catch (error) {
     // eslint-disable-next-line no-console
     console.error('Auto Blocking failed', error);
