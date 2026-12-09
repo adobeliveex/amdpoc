@@ -23,11 +23,17 @@
           "label": "Keywords"
         },
         {
-          "component": "text",
+          "component": "textarea",
           "valueType": "string",
           "name": "json-ld",
           "label": "JSON-LD Schema",
           "multi": false
+        },
+        {
+          "component": "aem-tag",
+          "valueType": "string",
+          "name": "cq:tags",
+          "label": "AEM Tag Picker"
         },
         {
           "component": "text",
