@@ -148,17 +148,3 @@ export function buildWidgetAutoBlocks(main) {
     paragraph.replaceWith(widget);
   });
 }
-
-export function buildSearchSections(main) {
-  main.querySelectorAll(':scope > div').forEach((section) => {
-    const metadata = section.querySelector('.section-metadata');
-    const searchSection = [...(metadata?.children || [])].some((row) => row.children[0]?.textContent.trim() === 'style'
-      && row.children[1]?.textContent.split(',').map((style) => style.trim()).includes('search-section'));
-    if (!searchSection || section.querySelector('.coveo-search, a[href*="/widgets/search/"]')
-      || section.querySelector('[data-widget-name="search"]')) return;
-    const link = document.createElement('a');
-    link.href = '/widgets/search/search.html';
-    link.textContent = link.getAttribute('href');
-    section.insertBefore(buildBlock('widget', { elems: [link] }), metadata);
-  });
-}

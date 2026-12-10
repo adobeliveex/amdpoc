@@ -11,7 +11,7 @@ import {
   loadSections,
   loadCSS,
 } from './aem.js';
-import { buildSearchSections, buildWidgetAutoBlocks } from './widget.js';
+import { buildWidgetAutoBlocks } from './widget.js';
 
 /**
  * Moves all the attributes from a given elmenet to another given element.
@@ -76,7 +76,6 @@ function autolinkModals(doc) {
  */
 function buildAutoBlocks(main) {
   try {
-    buildSearchSections(main);
     buildWidgetAutoBlocks(main);
   } catch (error) {
     // eslint-disable-next-line no-console

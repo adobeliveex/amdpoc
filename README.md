@@ -37,6 +37,20 @@ Keep the shared scripts needed by the site:
 - [placeholders.js](scripts/placeholders.js): localized labels used by search, carousels and accordions.
 - [editor-support.js](scripts/editor-support.js), [editor-support-rte.js](scripts/editor-support-rte.js) and [dompurify.min.js](scripts/dompurify.min.js): Universal Editor updates, rich-text instrumentation and sanitization.
 
+## Coveo Search Section
+
+Search Section is a container with only a Section Name property. Its authoring
+filter allows Coveo Search, Coveo Search Box, Coveo Facet and Coveo Sort only.
+Normal Sections do not allow adding these components.
+
+Add one Coveo Search block to the Search Section and configure all search settings
+on that block. Add multiple Coveo Facet blocks and at most one Coveo Sort as
+siblings in the same section. No search widget is inserted automatically.
+
+Previously authored search settings on the section are ignored; move those values
+to the Coveo Search block. Existing AEM properties are not deleted. Standalone
+URL-based widgets still support URL parameters, but do not inherit section settings.
+
 ## Custom page tags
 
 The page metadata model exposes **Custom Tags**, stored separately as

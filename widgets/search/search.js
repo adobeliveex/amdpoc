@@ -15,7 +15,6 @@ const PRESETS = {
 export function readSearchConfig(widget, explicit = {}) {
   const options = {
     ...normalizeConfig(widget.dataset),
-    ...normalizeConfig(widget.closest('.section')?.dataset || {}),
     ...normalizeConfig(explicit),
   };
   const type = options.type || 'site';
