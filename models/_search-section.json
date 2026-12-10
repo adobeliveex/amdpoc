@@ -61,6 +61,6 @@
     }
   ],
   "filters": [
-    { "id": "search-section", "components": ["title", "text", "coveo-facet", "coveo-sort"] }
+    { "id": "search-section", "components": ["coveo-search", "coveo-search-box", "coveo-facet", "coveo-sort"] }
   ]
 }

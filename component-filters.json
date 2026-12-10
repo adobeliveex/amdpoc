@@ -21,10 +21,6 @@
       "image",
       "quote",
       "search",
-      "coveo-search",
-      "coveo-search-box",
-      "coveo-facet",
-      "coveo-sort",
       "tabs",
       "table",
       "text",
@@ -49,8 +45,8 @@
   {
     "id": "search-section",
     "components": [
-      "title",
-      "text",
+      "coveo-search",
+      "coveo-search-box",
       "coveo-facet",
       "coveo-sort"
     ]
