@@ -19,9 +19,20 @@ const SEARCH_TYPES = {
 };
 
 /**
+ * Resolves the page language: section/link `language` > page metadata > first path segment.
+ * @param {string} [override] Authored language
+ * @returns {string} Two-letter language code (defaults to `en`)
+ */
+function resolveLanguage(override) {
+  const meta = document.head.querySelector('meta[name="locale"], meta[name="language"]')?.content;
+  const fromPath = window.location.pathname.match(/^\/([a-z]{2})(?:[-_][a-z]{2})?\//i)?.[1];
+  return (override || meta || fromPath || 'en').slice(0, 2).toLowerCase();
+}
+
+/**
  * Reads widget config. Precedence: section metadata > widget link query params > preset defaults.
  * Both sources use the same keys (`type`, `hub`, `filter`, `perPage`, `layout`, `hideFacets`,
- * `hideSort`, `hideSearchBox`, `minQuery`, `urlState`).
+ * `hideSort`, `hideSearchBox`, `minQuery`, `urlState`, `language`).
  * @param {Element} widget The widget element
  * @returns {object} Resolved config
  */
@@ -32,6 +43,7 @@ export function readSearchConfig(widget) {
   const flag = (value) => value === 'true' || value === '';
   return {
     hub: raw.hub || preset.hub,
+    language: resolveLanguage(raw.language),
     advancedQuery: [preset.advancedQuery, raw.filter].filter(Boolean).map((q) => `(${q})`).join(' AND '),
     perPage: raw.perPage || '12',
     layout: raw.layout === 'grid' ? 'grid' : 'list',
@@ -75,7 +87,7 @@ function configureMarkup(widget, config) {
   const searchInterface = widget.querySelector('atomic-search-interface');
   searchInterface.setAttribute('search-hub', config.hub);
   searchInterface.setAttribute('reflect-state-in-url', String(config.urlState));
-  searchInterface.setAttribute('language', document.documentElement.lang || 'en');
+  searchInterface.setAttribute('language', config.language);
 
   if (config.hideSearchBox) widget.querySelector('[section="search"]').remove();
   if (config.hideFacets) widget.querySelector('[section="facets"]').remove();
@@ -106,7 +118,7 @@ export default async function decorate(widget) {
       try {
         const body = JSON.parse(request.body);
         // amd_lang routes the query to the "English" pipeline; the default one returns nothing.
-        body.context = { ...body.context, amd_lang: 'en' };
+        body.context = { ...body.context, amd_lang: config.language };
         if (config.advancedQuery) {
           body.cq = [body.cq, config.advancedQuery].filter(Boolean).join(' AND ');
         }
