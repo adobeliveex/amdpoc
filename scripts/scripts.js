@@ -94,11 +94,31 @@ function buildWidgetAutoBlocks(main) {
 }
 
 /**
+ * Adds the search widget to "Search Section" sections (section metadata style=search-section),
+ * so authors only pick options from the section properties.
+ * @param {Element} main The container element
+ */
+function buildSearchSections(main) {
+  main.querySelectorAll(':scope > div').forEach((section) => {
+    const isSearch = [...section.querySelectorAll('.section-metadata > div')]
+      .some((row) => row.children[0]?.textContent.trim() === 'style'
+        && /search-section/.test(row.children[1]?.textContent));
+    if (!isSearch || section.querySelector('.widget, a[href*="/widgets/search/"]')) return;
+    const link = document.createElement('a');
+    link.href = '/widgets/search/search.html';
+    link.textContent = '/widgets/search/search.html';
+    const meta = section.querySelector('.section-metadata');
+    section.insertBefore(buildBlock('widget', { elems: [link] }), meta);
+  });
+}
+
+/**
  * Builds all synthetic blocks in a container element.
  * @param {Element} main The container element
  */
 function buildAutoBlocks(main) {
   try {
+    buildSearchSections(main);
     buildWidgetAutoBlocks(main);
   } catch (error) {
     // eslint-disable-next-line no-console

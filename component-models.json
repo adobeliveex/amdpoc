@@ -159,78 +159,6 @@
         "description": "The label shown for this section in the Content Tree"
       },
       {
-        "component": "select",
-        "name": "type",
-        "label": "Search widget: Type",
-        "description": "Only used by a search widget in this section",
-        "options": [
-          {
-            "name": "Site search",
-            "value": "site"
-          },
-          {
-            "name": "Community search",
-            "value": "community"
-          }
-        ]
-      },
-      {
-        "component": "select",
-        "name": "layout",
-        "label": "Search widget: Results layout",
-        "options": [
-          {
-            "name": "List",
-            "value": "list"
-          },
-          {
-            "name": "Grid",
-            "value": "grid"
-          }
-        ]
-      },
-      {
-        "component": "select",
-        "name": "perPage",
-        "label": "Search widget: Results per page",
-        "options": [
-          {
-            "name": "12",
-            "value": "12"
-          },
-          {
-            "name": "24",
-            "value": "24"
-          },
-          {
-            "name": "48",
-            "value": "48"
-          },
-          {
-            "name": "96",
-            "value": "96"
-          }
-        ]
-      },
-      {
-        "component": "boolean",
-        "name": "hideFacets",
-        "label": "Search widget: Hide facets",
-        "valueType": "string"
-      },
-      {
-        "component": "boolean",
-        "name": "hideSort",
-        "label": "Search widget: Hide sort",
-        "valueType": "string"
-      },
-      {
-        "component": "text",
-        "name": "language",
-        "label": "Search widget: Language override",
-        "description": "Two-letter code. Leave empty to use the page language"
-      },
-      {
         "component": "multiselect",
         "name": "style",
         "label": "Style",
@@ -296,6 +224,88 @@
             "value": "bg-silo"
           }
         ]
+      }
+    ]
+  },
+  {
+    "id": "search-section",
+    "fields": [
+      {
+        "component": "text",
+        "name": "name",
+        "label": "Section Name",
+        "description": "The label shown for this section in the Content Tree"
+      },
+      {
+        "component": "select",
+        "name": "type",
+        "label": "Search Type",
+        "options": [
+          {
+            "name": "Site search",
+            "value": "site"
+          },
+          {
+            "name": "Community search",
+            "value": "community"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "name": "layout",
+        "label": "Results Layout",
+        "options": [
+          {
+            "name": "List",
+            "value": "list"
+          },
+          {
+            "name": "Grid",
+            "value": "grid"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "name": "perPage",
+        "label": "Results Per Page",
+        "options": [
+          {
+            "name": "12",
+            "value": "12"
+          },
+          {
+            "name": "24",
+            "value": "24"
+          },
+          {
+            "name": "48",
+            "value": "48"
+          },
+          {
+            "name": "96",
+            "value": "96"
+          }
+        ]
+      },
+      {
+        "component": "boolean",
+        "name": "hideFacets",
+        "label": "Hide Facets",
+        "valueType": "string"
+      },
+      {
+        "component": "boolean",
+        "name": "hideSort",
+        "label": "Hide Sort",
+        "valueType": "string"
+      },
+      {
+        "component": "text",
+        "name": "language",
+        "label": "Language Override",
+        "description": "Two-letter code. Leave empty to use the page language"
       }
     ]
   },

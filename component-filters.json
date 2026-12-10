@@ -2,7 +2,8 @@
   {
     "id": "main",
     "components": [
-      "section"
+      "section",
+      "search-section"
     ]
   },
   {
@@ -39,6 +40,13 @@
       "note",
       "validfield",
       "hero-banner-cf"
+    ]
+  },
+  {
+    "id": "search-section",
+    "components": [
+      "title",
+      "text"
     ]
   },
   {
