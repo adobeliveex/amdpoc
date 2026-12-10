@@ -279,6 +279,143 @@
     ]
   },
   {
+    "id": "search-section",
+    "fields": [
+      {
+        "component": "text",
+        "name": "name",
+        "label": "Section Name"
+      },
+      {
+        "component": "select",
+        "name": "type",
+        "label": "Search Type",
+        "value": "site",
+        "options": [
+          {
+            "name": "Site",
+            "value": "site"
+          },
+          {
+            "name": "Community",
+            "value": "community"
+          },
+          {
+            "name": "Custom Filter",
+            "value": "custom"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "name": "display",
+        "label": "Result Display",
+        "value": "list",
+        "options": [
+          {
+            "name": "List",
+            "value": "list"
+          },
+          {
+            "name": "Grid",
+            "value": "grid"
+          },
+          {
+            "name": "Certified Drivers Table",
+            "value": "table"
+          }
+        ]
+      },
+      {
+        "component": "text",
+        "name": "searchHub",
+        "label": "Search Hub (required for Custom Filter)"
+      },
+      {
+        "component": "text",
+        "name": "query",
+        "label": "Additional Fixed Query",
+        "description": "ANDed with the Site/Community preset. Required for Custom Filter. Not an authorization filter."
+      },
+      {
+        "component": "text",
+        "name": "configPath",
+        "label": "Runtime Configuration Path",
+        "value": "/coveo-config.local.json"
+      },
+      {
+        "component": "text",
+        "name": "language",
+        "label": "Language Override (e.g. en, zh-CN, zh-TW)"
+      },
+      {
+        "component": "select",
+        "name": "itemsPerPage",
+        "label": "Results Per Page",
+        "value": "12",
+        "options": [
+          {
+            "name": "12",
+            "value": "12"
+          },
+          {
+            "name": "24",
+            "value": "24"
+          },
+          {
+            "name": "48",
+            "value": "48"
+          },
+          {
+            "name": "96",
+            "value": "96"
+          }
+        ]
+      },
+      {
+        "component": "text",
+        "name": "minimumQueryLength",
+        "label": "Minimum Query Length",
+        "value": "0"
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "hideSearchBox",
+        "label": "Hide Search Box",
+        "value": false
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "hideFacets",
+        "label": "Hide Facets",
+        "value": false
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "hideSort",
+        "label": "Hide Sort",
+        "value": false
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "generatedAnswer",
+        "label": "Enable Generated Answer",
+        "value": false
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "urlState",
+        "label": "Reflect State in URL",
+        "value": true
+      }
+    ]
+  },
+  {
     "id": "accordion-drivers-item",
     "fields": [
       {
@@ -601,6 +738,344 @@
         "name": "rows",
         "value": "",
         "label": "Rows"
+      }
+    ]
+  },
+  {
+    "id": "coveo-facet",
+    "fields": [
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "type",
+        "label": "Facet Type",
+        "value": "categorical",
+        "options": [
+          {
+            "name": "Categorical",
+            "value": "categorical"
+          },
+          {
+            "name": "Numeric",
+            "value": "numeric"
+          },
+          {
+            "name": "Timeframe",
+            "value": "timeframe"
+          },
+          {
+            "name": "Rating",
+            "value": "rating"
+          },
+          {
+            "name": "Rating Range",
+            "value": "rating-range"
+          }
+        ]
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "field",
+        "label": "Coveo Field (without @)",
+        "validation": {
+          "required": true
+        }
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "label",
+        "label": "Label"
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "displayValuesAs",
+        "label": "Display Values As",
+        "value": "checkbox",
+        "options": [
+          {
+            "name": "Checkbox",
+            "value": "checkbox"
+          },
+          {
+            "name": "Link",
+            "value": "link"
+          }
+        ]
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "hideCounts",
+        "label": "Hide Item Counts",
+        "value": false
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "withSearch",
+        "label": "Enable Facet Search",
+        "value": true
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "collapsed",
+        "label": "Initially Collapsed",
+        "value": false
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "enableExclusion",
+        "label": "Enable Exclusion",
+        "value": false
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "numberOfValues",
+        "label": "Number of Values",
+        "value": "8"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "sortCriteria",
+        "label": "Sort Criteria",
+        "value": "automatic"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "customSort",
+        "label": "Custom Sort (JSON string array)"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "allowedValues",
+        "label": "Allowed Values (JSON string array)"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "ranges",
+        "label": "Numeric Ranges / Timeframes (JSON array)",
+        "description": "See Coveo migration guide for examples."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "currency",
+        "label": "Currency Code (e.g. USD)"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "unit",
+        "label": "Unit (e.g. kilometer)"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "unitDisplay",
+        "label": "Unit Display",
+        "value": "short"
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "withDatePicker",
+        "label": "Enable Date Picker",
+        "value": true
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "numberOfIntervals",
+        "label": "Rating Intervals",
+        "value": "5"
+      }
+    ]
+  },
+  {
+    "id": "coveo-search-box",
+    "fields": [
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "redirectUrl",
+        "label": "Search Results Page",
+        "validation": {
+          "required": true
+        }
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "searchHub",
+        "label": "Search Hub",
+        "value": "Site"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "configPath",
+        "label": "Runtime Configuration Path",
+        "value": "/coveo-config.local.json"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "language",
+        "label": "Language"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "minimumQueryLength",
+        "label": "Minimum Query Length",
+        "value": "0"
+      }
+    ]
+  },
+  {
+    "id": "coveo-search",
+    "fields": [
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "type",
+        "label": "Search Type",
+        "value": "site",
+        "options": [
+          {
+            "name": "Site",
+            "value": "site"
+          },
+          {
+            "name": "Community",
+            "value": "community"
+          },
+          {
+            "name": "Custom Filter",
+            "value": "custom"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "display",
+        "label": "Result Display",
+        "value": "list",
+        "options": [
+          {
+            "name": "List",
+            "value": "list"
+          },
+          {
+            "name": "Grid",
+            "value": "grid"
+          },
+          {
+            "name": "Certified Drivers Table",
+            "value": "table"
+          }
+        ]
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "searchHub",
+        "label": "Search Hub (custom search requires this)"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "query",
+        "label": "Additional Fixed Query (custom search requires this)",
+        "description": "ANDed with the Site/Community preset. Coveo cq expression, not a security filter."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "configPath",
+        "label": "Runtime Configuration Path",
+        "value": "/coveo-config.local.json"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "language",
+        "label": "Language (defaults to page language)"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "itemsPerPage",
+        "label": "Items Per Page: 12, 24, 48 or 96",
+        "value": "12"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "minimumQueryLength",
+        "label": "Minimum Query Length",
+        "value": "0"
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "hideSearchBox",
+        "label": "Hide Search Box",
+        "value": false
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "hideFacets",
+        "label": "Hide Facets",
+        "value": false
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "hideSort",
+        "label": "Hide Sort",
+        "value": false
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "urlState",
+        "label": "Reflect State in URL",
+        "value": true
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "generatedAnswer",
+        "label": "Enable Generated Answer",
+        "value": false
+      }
+    ]
+  },
+  {
+    "id": "coveo-sort",
+    "fields": [
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "expressions",
+        "label": "Sort Expressions (JSON array)",
+        "value": "[{\"label\":\"Relevance\",\"expression\":\"relevancy\"},{\"label\":\"Newest\",\"expression\":\"date descending\"}]",
+        "validation": {
+          "required": true
+        }
       }
     ]
   },

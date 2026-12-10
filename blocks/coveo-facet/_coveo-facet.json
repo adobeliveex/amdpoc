@@ -1,0 +1,57 @@
+{
+  "definitions": [
+    {
+      "title": "Coveo Facet",
+      "id": "coveo-facet",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": { "name": "Coveo Facet", "model": "coveo-facet" }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "coveo-facet",
+      "fields": [
+        {
+          "component": "select", "valueType": "string", "name": "type", "label": "Facet Type", "value": "categorical",
+          "options": [
+            { "name": "Categorical", "value": "categorical" },
+            { "name": "Numeric", "value": "numeric" },
+            { "name": "Timeframe", "value": "timeframe" },
+            { "name": "Rating", "value": "rating" },
+            { "name": "Rating Range", "value": "rating-range" }
+          ]
+        },
+        { "component": "text", "valueType": "string", "name": "field", "label": "Coveo Field (without @)", "validation": { "required": true } },
+        { "component": "text", "valueType": "string", "name": "label", "label": "Label" },
+        {
+          "component": "select", "valueType": "string", "name": "displayValuesAs", "label": "Display Values As", "value": "checkbox",
+          "options": [
+            { "name": "Checkbox", "value": "checkbox" },
+            { "name": "Link", "value": "link" }
+          ]
+        },
+        { "component": "boolean", "valueType": "boolean", "name": "hideCounts", "label": "Hide Item Counts", "value": false },
+        { "component": "boolean", "valueType": "boolean", "name": "withSearch", "label": "Enable Facet Search", "value": true },
+        { "component": "boolean", "valueType": "boolean", "name": "collapsed", "label": "Initially Collapsed", "value": false },
+        { "component": "boolean", "valueType": "boolean", "name": "enableExclusion", "label": "Enable Exclusion", "value": false },
+        { "component": "text", "valueType": "string", "name": "numberOfValues", "label": "Number of Values", "value": "8" },
+        { "component": "text", "valueType": "string", "name": "sortCriteria", "label": "Sort Criteria", "value": "automatic" },
+        { "component": "text", "valueType": "string", "name": "customSort", "label": "Custom Sort (JSON string array)" },
+        { "component": "text", "valueType": "string", "name": "allowedValues", "label": "Allowed Values (JSON string array)" },
+        { "component": "text", "valueType": "string", "name": "ranges", "label": "Numeric Ranges / Timeframes (JSON array)", "description": "See Coveo migration guide for examples." },
+        { "component": "text", "valueType": "string", "name": "currency", "label": "Currency Code (e.g. USD)" },
+        { "component": "text", "valueType": "string", "name": "unit", "label": "Unit (e.g. kilometer)" },
+        { "component": "text", "valueType": "string", "name": "unitDisplay", "label": "Unit Display", "value": "short" },
+        { "component": "boolean", "valueType": "boolean", "name": "withDatePicker", "label": "Enable Date Picker", "value": true },
+        { "component": "text", "valueType": "string", "name": "numberOfIntervals", "label": "Rating Intervals", "value": "5" }
+      ]
+    }
+  ],
+  "filters": []
+}

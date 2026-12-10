@@ -2,7 +2,8 @@
   {
     "id": "main",
     "components": [
-      "section"
+      "section",
+      "search-section"
     ]
   },
   {
@@ -20,6 +21,10 @@
       "image",
       "quote",
       "search",
+      "coveo-search",
+      "coveo-search-box",
+      "coveo-facet",
+      "coveo-sort",
       "tabs",
       "table",
       "text",
@@ -39,6 +44,15 @@
       "note",
       "validfield",
       "hero-banner-cf"
+    ]
+  },
+  {
+    "id": "search-section",
+    "components": [
+      "title",
+      "text",
+      "coveo-facet",
+      "coveo-sort"
     ]
   },
   {

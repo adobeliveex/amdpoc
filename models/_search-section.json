@@ -1,0 +1,66 @@
+{
+  "definitions": [
+    {
+      "title": "Search Section",
+      "id": "search-section",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/section/v1/section",
+            "template": {
+              "model": "search-section",
+              "filter": "search-section",
+              "style": "search-section"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "search-section",
+      "fields": [
+        { "component": "text", "name": "name", "label": "Section Name" },
+        {
+          "component": "select", "name": "type", "label": "Search Type", "value": "site",
+          "options": [
+            { "name": "Site", "value": "site" },
+            { "name": "Community", "value": "community" },
+            { "name": "Custom Filter", "value": "custom" }
+          ]
+        },
+        {
+          "component": "select", "name": "display", "label": "Result Display", "value": "list",
+          "options": [
+            { "name": "List", "value": "list" },
+            { "name": "Grid", "value": "grid" },
+            { "name": "Certified Drivers Table", "value": "table" }
+          ]
+        },
+        { "component": "text", "name": "searchHub", "label": "Search Hub (required for Custom Filter)" },
+        { "component": "text", "name": "query", "label": "Additional Fixed Query", "description": "ANDed with the Site/Community preset. Required for Custom Filter. Not an authorization filter." },
+        { "component": "text", "name": "configPath", "label": "Runtime Configuration Path", "value": "/coveo-config.local.json" },
+        { "component": "text", "name": "language", "label": "Language Override (e.g. en, zh-CN, zh-TW)" },
+        {
+          "component": "select", "name": "itemsPerPage", "label": "Results Per Page", "value": "12",
+          "options": [
+            { "name": "12", "value": "12" },
+            { "name": "24", "value": "24" },
+            { "name": "48", "value": "48" },
+            { "name": "96", "value": "96" }
+          ]
+        },
+        { "component": "text", "name": "minimumQueryLength", "label": "Minimum Query Length", "value": "0" },
+        { "component": "boolean", "valueType": "boolean", "name": "hideSearchBox", "label": "Hide Search Box", "value": false },
+        { "component": "boolean", "valueType": "boolean", "name": "hideFacets", "label": "Hide Facets", "value": false },
+        { "component": "boolean", "valueType": "boolean", "name": "hideSort", "label": "Hide Sort", "value": false },
+        { "component": "boolean", "valueType": "boolean", "name": "generatedAnswer", "label": "Enable Generated Answer", "value": false },
+        { "component": "boolean", "valueType": "boolean", "name": "urlState", "label": "Reflect State in URL", "value": true }
+      ]
+    }
+  ],
+  "filters": [
+    { "id": "search-section", "components": ["title", "text", "coveo-facet", "coveo-sort"] }
+  ]
+}

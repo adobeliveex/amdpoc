@@ -1,0 +1,64 @@
+.coveo-search-widget {
+  --atomic-font-family: var(--body-font-family);
+  --atomic-primary: #000;
+  --atomic-primary-light: #767676;
+  --atomic-primary-dark: #333;
+  --atomic-on-background: #333;
+
+  min-height: 20rem;
+}
+
+.coveo-search-widget atomic-search-interface {
+  display: block;
+}
+
+.coveo-search-widget atomic-no-results::part(icon) {
+  max-width: 10rem;
+}
+
+.coveo-search-widget .hide-count::part(value-count) {
+  visibility: hidden;
+}
+
+.coveo-search-widget .coveo-sort-slot {
+  grid-area: atomic-sort;
+}
+
+.coveo-search-widget atomic-layout-section[section='pagination'] {
+  flex-direction: column;
+}
+
+.coveo-search-widget atomic-folded-result-list::part(outline),
+.coveo-search-widget atomic-result-list[display='list']::part(outline) {
+  border: 1px solid var(--atomic-neutral);
+  border-radius: 1rem;
+  padding: 2rem;
+  margin-bottom: 2rem;
+}
+
+.coveo-search-widget atomic-result-list[display='grid']::part(outline) {
+  --atomic-padding: 1rem;
+  --atomic-border-radius: 5px;
+
+  padding: 0;
+  overflow: hidden;
+  border-radius: 5px;
+  box-shadow: 0 2px 6px #0002;
+}
+
+.coveo-search-widget atomic-result-list[display='grid']::part(outline):hover {
+  box-shadow: 0 4px 12px #0003;
+}
+
+.coveo-search-widget atomic-search-box::part(submit-button) {
+  --atomic-background: #000;
+  --atomic-primary: #fff;
+}
+
+.coveo-search-widget atomic-generated-answer::part(citation) {
+  color: #0051c6;
+}
+
+.coveo-search-widget atomic-generated-answer::part(citation):hover {
+  text-decoration: underline;
+}

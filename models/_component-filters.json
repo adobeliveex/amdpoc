@@ -1,10 +1,13 @@
 [
   {
     "id": "main",
-    "components": ["section"]
+    "components": ["section", "search-section"]
   },
   {
     "...": "./_section.json#/filters"
+  },
+  {
+    "...": "./_search-section.json#/filters"
   },
   {
     "...": "../blocks/*/_*.json#/filters"

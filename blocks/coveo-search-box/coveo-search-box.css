@@ -1,0 +1,8 @@
+.coveo-search-box {
+  --atomic-font-family: var(--body-font-family);
+  --atomic-primary: #000;
+}
+
+.coveo-search-box atomic-search-interface {
+  display: block;
+}

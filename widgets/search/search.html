@@ -1,0 +1,30 @@
+<atomic-search-interface reflect-state-in-url="true">
+  <atomic-search-layout>
+    <atomic-layout-section section="search">
+      <atomic-search-box minimum-query-length="0"></atomic-search-box>
+    </atomic-layout-section>
+    <atomic-layout-section section="facets"></atomic-layout-section>
+    <atomic-layout-section section="main">
+      <div class="coveo-answer"></div>
+      <atomic-layout-section section="status">
+        <atomic-breadbox></atomic-breadbox>
+        <atomic-query-summary></atomic-query-summary>
+        <atomic-refine-toggle></atomic-refine-toggle>
+        <div class="coveo-sort-slot"></div>
+        <atomic-results-per-page initial-choice="12" choices-displayed="12,24,48,96"></atomic-results-per-page>
+        <atomic-did-you-mean></atomic-did-you-mean>
+      </atomic-layout-section>
+      <atomic-layout-section section="results">
+        <atomic-folded-result-list class="coveo-results-folded" image-size="icon"></atomic-folded-result-list>
+        <atomic-result-list class="coveo-results-list" display="list" image-size="icon"></atomic-result-list>
+        <atomic-result-list class="coveo-results-grid" display="grid" image-size="large"></atomic-result-list>
+        <atomic-result-list class="coveo-results-table" display="table"></atomic-result-list>
+        <atomic-query-error></atomic-query-error>
+        <atomic-no-results></atomic-no-results>
+      </atomic-layout-section>
+      <atomic-layout-section section="pagination">
+        <atomic-pager></atomic-pager>
+      </atomic-layout-section>
+    </atomic-layout-section>
+  </atomic-search-layout>
+</atomic-search-interface>
