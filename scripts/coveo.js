@@ -36,6 +36,10 @@ export function normalizeConfig(config, searchOnly = true) {
 }
 
 export function readConfig(block) {
+  const rows = [...block.children].filter((row) => row.tagName === 'DIV');
+  if (rows.some((row) => row.children.length !== 2 && row.textContent.trim())) {
+    throw new Error('Coveo configuration requires key/value rows. Set key-value=true on this AEM component.');
+  }
   return normalizeConfig(readBlockConfig(block), false);
 }
 
