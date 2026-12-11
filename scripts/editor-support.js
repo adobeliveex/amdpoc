@@ -4,6 +4,7 @@ import {
   decorateBlocks,
   decorateIcons,
   decorateSections,
+  getMetadata,
   loadBlock,
   loadScript,
   loadSections,
@@ -157,6 +158,21 @@ function handleSelection(event) {
   }
 }
 
+/**
+ * Restricts the blocks available in the Universal Editor based on the page type.
+ * See https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/implementing/developing/universal-editor/filtering
+ */
+function updateUEInstrumentation() {
+  const main = document.querySelector('main');
+  if (!main) return;
+  const pagetype = getMetadata('pagetype').toLowerCase();
+  if (pagetype === 'blank') {
+    main.querySelectorAll('[data-aue-model="section"]').forEach((section) => {
+      section.dataset.aueFilter = 'section-blank';
+    });
+  }
+}
+
 function attachEventListners(main) {
   [
     'aue:content-patch',
@@ -169,11 +185,13 @@ function attachEventListners(main) {
     event.stopPropagation();
     const applied = await applyChanges(event);
     if (!applied) window.location.reload();
+    else updateUEInstrumentation();
   }));
 
   main?.addEventListener('aue:ui-select', handleSelection);
 }
 
+updateUEInstrumentation();
 attachEventListners(document.querySelector('main'));
 
 // decorate rich text

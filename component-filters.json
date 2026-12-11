@@ -42,6 +42,15 @@
     ]
   },
   {
+    "id": "section-blank",
+    "components": [
+      "text",
+      "title",
+      "image",
+      "button"
+    ]
+  },
+  {
     "id": "accordion-drivers",
     "components": [
       "accordion-drivers-item"
