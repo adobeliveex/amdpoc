@@ -131,6 +131,15 @@
         "validfield",
         "hero-banner-cf"
       ]
+    },
+    {
+      "id": "section-blank",
+      "components": [
+        "text",
+        "title",
+        "image",
+        "button"
+      ]
     }
   ]
 }
