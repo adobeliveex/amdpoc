@@ -101,7 +101,7 @@ function autolinkModals(doc) {
 function buildAutoBlocks(main) {
   try {
     // TODO: add auto block, if needed
-    buildWidgetAutoBlocks(main);
+    //buildWidgetAutoBlocks(main);
   } catch (error) {
     // eslint-disable-next-line no-console
     console.error('Auto Blocking failed', error);
