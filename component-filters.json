@@ -17,6 +17,7 @@
       "embed",
       "fragment",
       "form",
+      "aem-form",
       "hero",
       "image",
       "quote",
@@ -67,6 +68,17 @@
     "id": "accordion",
     "components": [
       "accordion-item"
+    ]
+  },
+  {
+    "id": "aem-form",
+    "components": [
+      "aem-form-text",
+      "aem-form-email",
+      "aem-form-text-area",
+      "aem-form-recaptcha",
+      "aem-form-action",
+      "aem-form-submit"
     ]
   },
   {

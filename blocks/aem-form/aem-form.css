@@ -1,0 +1,28 @@
+.aem-form .field-wrapper {
+  display: grid;
+  gap: 0.25em;
+  margin-bottom: 24px;
+}
+
+.aem-form input,
+.aem-form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 33rem;
+  padding: 0.5em;
+  font: inherit;
+}
+
+.aem-form label {
+  font-weight: 700;
+}
+
+.aem-form label[data-required]::after {
+  content: '*';
+  color: firebrick;
+  margin-inline-start: 1ch;
+}
+
+.aem-form-field-error {
+  color: firebrick;
+}

@@ -195,6 +195,143 @@
           }
         },
         {
+          "title": "AEM Form (Proof of Concept)",
+          "id": "aem-form",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "AEM Form",
+                  "model": "aem-form",
+                  "filter": "aem-form",
+                  "endpoint": "",
+                  "formPath": ""
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Text Field",
+          "id": "aem-form-text",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Text Field",
+                  "model": "aem-form-field",
+                  "kind": "field",
+                  "inputKind": "text",
+                  "fieldName": "",
+                  "label": "",
+                  "required": false,
+                  "validationRule": "none"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Email Field",
+          "id": "aem-form-email",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Email Field",
+                  "model": "aem-form-field",
+                  "kind": "field",
+                  "inputKind": "email",
+                  "fieldName": "",
+                  "label": "",
+                  "required": false,
+                  "validationRule": "validateEmail"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Text Area",
+          "id": "aem-form-text-area",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Text Area",
+                  "model": "aem-form-field",
+                  "kind": "field",
+                  "inputKind": "text-area",
+                  "fieldName": "",
+                  "label": "",
+                  "required": false,
+                  "validationRule": "none"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Form reCAPTCHA",
+          "id": "aem-form-recaptcha",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Form reCAPTCHA",
+                  "model": "aem-form-recaptcha",
+                  "kind": "recaptcha",
+                  "siteKey": "",
+                  "captchaAction": ""
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Form Action",
+          "id": "aem-form-action",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Form Action",
+                  "model": "aem-form-action",
+                  "kind": "action",
+                  "actionType": "",
+                  "emailProfile": "",
+                  "databaseProfile": "",
+                  "registrationProfile": "",
+                  "accountProfile": ""
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Form Submit",
+          "id": "aem-form-submit",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Form Submit",
+                  "model": "aem-form-submit",
+                  "kind": "submit",
+                  "label": "Submit"
+                }
+              }
+            }
+          }
+        },
+        {
           "title": "Cards Bordered",
           "id": "cards-bordered",
           "plugins": {
