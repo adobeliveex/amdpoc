@@ -361,6 +361,91 @@
         "name": "formPath",
         "label": "Published AEM form path",
         "valueType": "string"
+      },
+      {
+        "component": "select",
+        "name": "actionType",
+        "label": "Form action",
+        "valueType": "string",
+        "description": "Only Send Email is implemented by the current backend PoC.",
+        "options": [
+          {
+            "name": "Send Email",
+            "value": "send-email"
+          },
+          {
+            "name": "Database Store",
+            "value": "database-store"
+          },
+          {
+            "name": "Registration",
+            "value": "registration"
+          },
+          {
+            "name": "Account Management",
+            "value": "account-management"
+          }
+        ]
+      },
+      {
+        "component": "text",
+        "name": "emailProfile",
+        "label": "Approved email profile ID",
+        "description": "Public identifier only. Configure recipients and other settings on the backend.",
+        "valueType": "string",
+        "condition": {
+          "===": [
+            {
+              "var": "actionType"
+            },
+            "send-email"
+          ]
+        }
+      },
+      {
+        "component": "text",
+        "name": "databaseProfile",
+        "label": "Approved database profile ID",
+        "description": "Public identifier only. Database actions are not implemented yet.",
+        "valueType": "string",
+        "condition": {
+          "===": [
+            {
+              "var": "actionType"
+            },
+            "database-store"
+          ]
+        }
+      },
+      {
+        "component": "text",
+        "name": "registrationProfile",
+        "label": "Approved registration profile ID",
+        "description": "Public identifier only. Registration actions are not implemented yet.",
+        "valueType": "string",
+        "condition": {
+          "===": [
+            {
+              "var": "actionType"
+            },
+            "registration"
+          ]
+        }
+      },
+      {
+        "component": "text",
+        "name": "accountProfile",
+        "label": "Approved account profile ID",
+        "description": "Public identifier only. Account actions are not implemented yet.",
+        "valueType": "string",
+        "condition": {
+          "===": [
+            {
+              "var": "actionType"
+            },
+            "account-management"
+          ]
+        }
       }
     ]
   },

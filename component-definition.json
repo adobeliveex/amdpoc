@@ -206,7 +206,12 @@
                   "model": "aem-form",
                   "filter": "aem-form",
                   "endpoint": "",
-                  "formPath": ""
+                  "formPath": "",
+                  "actionType": "",
+                  "emailProfile": "",
+                  "databaseProfile": "",
+                  "registrationProfile": "",
+                  "accountProfile": ""
                 }
               }
             }
@@ -294,7 +299,7 @@
           }
         },
         {
-          "title": "Form Action",
+          "title": "Form Action (Legacy)",
           "id": "aem-form-action",
           "plugins": {
             "xwalk": {

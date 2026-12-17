@@ -25,7 +25,7 @@ action selection described below, these capabilities are not implemented.
    | Text Field | `name` | Name | Yes | Alphanumeric |
    | Email Field | `email` | Email | Yes | Email |
 
-3. Optionally add one **Form Action** component. Select an action and enter
+3. In the **AEM Form** properties, optionally select **Form action** and enter
    its approved profile ID in the corresponding conditional field. Profile
    IDs must start with a letter and contain only letters, digits, hyphens or
    underscores, up to 64 characters. They are public identifiers: do not
@@ -54,16 +54,17 @@ in the `common-ui` `eds-poc/README.md`. For a single form, configure
 `editorFormPath` to its exact published resource path. If the browser supplies
 `formPath`, it must match that fixed path.
 
-For a form with a **Form Action** component, also set `approvedActionProfile`
+For a form with an action selection, also set `approvedActionProfile`
 on the trusted backend resource to the same email profile ID. The backend
 requires an exact `editorFormPath`, the approved profile and the Send Email
 action before sending email. The ID is only an authorization binding: the
 actual email settings remain on the backend resource. Missing, mismatched,
 duplicate, unsupported or shared-root-only action selections fail closed.
 To require action selection for a fixed form, configure
-`approvedActionProfile` even before the component is added. Existing forms
-without either the component or that backend property retain the legacy PoC
-behavior.
+`approvedActionProfile` even before an action is selected. Existing forms
+without either the selection or that backend property retain the legacy PoC
+behavior. The earlier **Form Action (Legacy)** child remains supported for
+existing forms; do not configure both a parent action and a child action.
 
 Alternatively, explicitly configure `editorFormRoot` to accept a submitted
 `formPath` beneath that root. **This grants every readable form under the root

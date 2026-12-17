@@ -3,6 +3,8 @@ import createField from '../form/form-fields.js';
 let captchaPromise;
 let captchaSiteKey;
 
+const actionTypes = ['send-email', 'database-store', 'registration', 'account-management'];
+
 export function sameOriginUrl(value, suffix) {
   const url = new URL(value, window.location.href);
   if (url.origin !== window.location.origin || !url.pathname.endsWith(suffix)
@@ -64,7 +66,7 @@ export function validateDefinition(data) {
       }
     } else if (field.kind === 'action') {
       actionCount += 1;
-      if (!['send-email', 'database-store', 'registration', 'account-management'].includes(field.actionType)) {
+      if (!actionTypes.includes(field.actionType)) {
         throw new Error('Invalid form action');
       }
     } else if (field.kind === 'field') {
@@ -112,6 +114,19 @@ export function readRows(rows) {
     }
     throw new Error('Invalid form component');
   });
+}
+
+export function readConfiguration(rows) {
+  if (!rows.length || rows[0].children.length !== 1) throw new Error('Invalid form configuration');
+  let end = 1;
+  while (end < rows.length && rows[end].children.length === 1) end += 1;
+  if (end > 7) throw new Error('Invalid form configuration');
+  const second = end > 1 ? rows[1].textContent.trim() : '';
+  return {
+    endpoint: sameOriginUrl(rows[0].querySelector('a')?.href || rows[0].textContent.trim(), '.submit.json'),
+    formPath: actionTypes.includes(second) ? '' : second,
+    definitionRows: rows.slice(end),
+  };
 }
 
 function showErrors(form, status, errors) {
@@ -186,12 +201,8 @@ export async function submit(form, status, endpoint, siteKey, action, formPath) 
 
 export default async function decorate(block) {
   try {
-    const rows = [...block.children];
-    if (!rows.length || rows[0].children.length !== 1) throw new Error('Invalid form configuration');
-    const endpoint = sameOriginUrl(rows[0].querySelector('a')?.href || rows[0].textContent.trim(), '.submit.json');
-    const hasFormPath = rows[1]?.children.length === 1;
-    const formPath = hasFormPath ? rows[1].textContent.trim() : '';
-    const definition = readRows(rows.slice(hasFormPath ? 2 : 1));
+    const { endpoint, formPath, definitionRows } = readConfiguration([...block.children]);
+    const definition = readRows(definitionRows);
     validateDefinition(definition);
     const captcha = definition.find((field) => field.kind === 'recaptcha');
     const form = document.createElement('form');

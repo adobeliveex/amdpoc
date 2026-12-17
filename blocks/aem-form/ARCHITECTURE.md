@@ -69,10 +69,12 @@ can reproduce show/hide behavior for non-sensitive fields, but a hidden field
 is not a confidentiality boundary. Action settings must not be added to the
 public EDS block model merely by hiding them.
 
-The current native **Form Action** component lets authors select an action and
-enter a corresponding public profile ID. It does not configure private action
-settings or implement the non-email actions. The email PoC requires the
-backend's exact form path and matching `approvedActionProfile`.
+The current native **AEM Form** properties let authors select an action and
+enter a corresponding public profile ID. The earlier action child remains
+available for existing forms, but configuring both is rejected. This does not
+configure private action settings or implement the non-email actions. The
+email PoC requires the backend's exact form path and matching
+`approvedActionProfile`.
 
 For private settings, use a protected authoring interface, potentially a
 [Universal Editor extension](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/implementing/universal-editor/extending),
