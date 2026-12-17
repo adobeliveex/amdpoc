@@ -41,6 +41,10 @@ action selection described below, these capabilities are not implemented.
    the form container in Universal Editor. Server-side validation remains
    mandatory: editor filters are not a security boundary.
 
+In Universal Editor, fields remain visible while their properties are
+incomplete. The editor displays a non-submitting preview; test submissions
+outside the editor after completing the configuration.
+
 The block renders these authored components and submits field values and a
 fresh reCAPTCHA token. It displays field and general errors. Supported field
 validations are required, email and the existing alphanumeric rule; the latter

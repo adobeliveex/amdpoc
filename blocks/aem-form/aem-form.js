@@ -199,7 +199,46 @@ export async function submit(form, status, endpoint, siteKey, action, formPath) 
   }
 }
 
+function decorateEditor(block) {
+  [...block.children].forEach((row) => {
+    const cells = [...row.children];
+    const values = cells.map((cell) => cell.textContent.trim());
+    const kind = values[0];
+    if (!['field', 'submit', 'recaptcha', 'action'].includes(kind)) return;
+
+    const preview = document.createElement('div');
+    if (kind === 'field') {
+      const inputKind = ['text', 'email', 'text-area'].includes(values[1]) ? values[1] : 'text';
+      const label = document.createElement('label');
+      label.textContent = values[3] || ({ text: 'Text Field', email: 'Email Field', 'text-area': 'Text Area' })[inputKind];
+      const input = document.createElement(inputKind === 'text-area' ? 'textarea' : 'input');
+      if (inputKind !== 'text-area') input.type = inputKind;
+      input.readOnly = true;
+      input.tabIndex = -1;
+      label.append(input);
+      preview.className = 'field-wrapper';
+      preview.append(label);
+    } else if (kind === 'submit') {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.tabIndex = -1;
+      button.textContent = values[1] || 'Submit';
+      preview.append(button);
+    } else {
+      preview.textContent = kind === 'recaptcha' ? 'Form reCAPTCHA' : 'Form Action (Legacy)';
+    }
+
+    cells.forEach((cell) => { cell.hidden = true; });
+    row.append(preview);
+  });
+}
+
 export default async function decorate(block) {
+  if (block.hasAttribute('data-aue-resource')) {
+    decorateEditor(block);
+    return;
+  }
+
   try {
     const { endpoint, formPath, definitionRows } = readConfiguration([...block.children]);
     const definition = readRows(definitionRows);
