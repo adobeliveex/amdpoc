@@ -4,8 +4,9 @@
   margin-bottom: 24px;
 }
 
-.aem-form input,
-.aem-form textarea {
+.aem-form input:not([type='radio'], [type='checkbox']),
+.aem-form textarea,
+.aem-form select {
   box-sizing: border-box;
   width: 100%;
   max-width: 33rem;
@@ -13,16 +14,45 @@
   font: inherit;
 }
 
-.aem-form label {
+.aem-form fieldset {
+  display: grid;
+  gap: 0.25em;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.aem-form label,
+.aem-form legend {
   font-weight: 700;
 }
 
-.aem-form label[data-required]::after {
+.aem-form fieldset label {
+  font-weight: 400;
+}
+
+.aem-form label[data-required]::after,
+.aem-form legend[data-required]::after {
   content: '*';
   color: firebrick;
   margin-inline-start: 1ch;
 }
 
-.aem-form-field-error {
+.aem-form [aria-invalid='true'] {
+  border-color: firebrick;
+  outline-color: firebrick;
+}
+
+.aem-form .aem-form-help,
+.aem-form .aem-form-field-error {
+  margin: 0;
+  font-size: 0.875em;
+}
+
+.aem-form .aem-form-field-error {
   color: firebrick;
+}
+
+.aem-form .submit-wrapper {
+  justify-items: start;
 }

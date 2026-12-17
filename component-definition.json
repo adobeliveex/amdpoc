@@ -195,7 +195,7 @@
           }
         },
         {
-          "title": "AEM Form (Proof of Concept)",
+          "title": "AEM Form",
           "id": "aem-form",
           "plugins": {
             "xwalk": {
@@ -205,13 +205,9 @@
                   "name": "AEM Form",
                   "model": "aem-form",
                   "filter": "aem-form",
-                  "endpoint": "",
-                  "formPath": "",
-                  "actionType": "",
-                  "emailProfile": "",
-                  "databaseProfile": "",
-                  "registrationProfile": "",
-                  "accountProfile": ""
+                  "formId": "",
+                  "actionProfile": "",
+                  "successMessage": ""
                 }
               }
             }
@@ -226,13 +222,17 @@
                 "resourceType": "core/franklin/components/block/v1/block/item",
                 "template": {
                   "name": "Text Field",
-                  "model": "aem-form-field",
-                  "kind": "field",
-                  "inputKind": "text",
+                  "model": "aem-form-text",
+                  "kind": "text",
                   "fieldName": "",
                   "label": "",
                   "required": false,
-                  "validationRule": "none"
+                  "constraint": "none",
+                  "maxLength": "",
+                  "placeholder": "",
+                  "help": "",
+                  "requiredMessage": "",
+                  "constraintMessage": ""
                 }
               }
             }
@@ -247,13 +247,17 @@
                 "resourceType": "core/franklin/components/block/v1/block/item",
                 "template": {
                   "name": "Email Field",
-                  "model": "aem-form-field",
-                  "kind": "field",
-                  "inputKind": "email",
+                  "model": "aem-form-text",
+                  "kind": "text",
                   "fieldName": "",
                   "label": "",
                   "required": false,
-                  "validationRule": "validateEmail"
+                  "constraint": "email",
+                  "maxLength": "",
+                  "placeholder": "",
+                  "help": "",
+                  "requiredMessage": "",
+                  "constraintMessage": ""
                 }
               }
             }
@@ -268,13 +272,81 @@
                 "resourceType": "core/franklin/components/block/v1/block/item",
                 "template": {
                   "name": "Text Area",
-                  "model": "aem-form-field",
-                  "kind": "field",
-                  "inputKind": "text-area",
+                  "model": "aem-form-text",
+                  "kind": "textarea",
                   "fieldName": "",
                   "label": "",
                   "required": false,
-                  "validationRule": "none"
+                  "constraint": "none",
+                  "maxLength": "",
+                  "placeholder": "",
+                  "help": "",
+                  "requiredMessage": "",
+                  "constraintMessage": ""
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Options Field",
+          "id": "aem-form-options",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Options Field",
+                  "model": "aem-form-options",
+                  "kind": "options",
+                  "fieldName": "",
+                  "label": "",
+                  "required": false,
+                  "display": "select",
+                  "options": "",
+                  "requiredMessage": ""
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Country Dropdown",
+          "id": "aem-form-country",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Country Dropdown",
+                  "model": "aem-form-lookup",
+                  "kind": "lookup",
+                  "fieldName": "",
+                  "label": "",
+                  "required": false,
+                  "source": "country",
+                  "requiredMessage": ""
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Language Dropdown",
+          "id": "aem-form-language",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Language Dropdown",
+                  "model": "aem-form-lookup",
+                  "kind": "lookup",
+                  "fieldName": "",
+                  "label": "",
+                  "required": false,
+                  "source": "language",
+                  "requiredMessage": ""
                 }
               }
             }
@@ -293,27 +365,6 @@
                   "kind": "recaptcha",
                   "siteKey": "",
                   "captchaAction": ""
-                }
-              }
-            }
-          }
-        },
-        {
-          "title": "Form Action (Legacy)",
-          "id": "aem-form-action",
-          "plugins": {
-            "xwalk": {
-              "page": {
-                "resourceType": "core/franklin/components/block/v1/block/item",
-                "template": {
-                  "name": "Form Action",
-                  "model": "aem-form-action",
-                  "kind": "action",
-                  "actionType": "",
-                  "emailProfile": "",
-                  "databaseProfile": "",
-                  "registrationProfile": "",
-                  "accountProfile": ""
                 }
               }
             }

@@ -76,8 +76,10 @@
       "aem-form-text",
       "aem-form-email",
       "aem-form-text-area",
+      "aem-form-options",
+      "aem-form-country",
+      "aem-form-language",
       "aem-form-recaptcha",
-      "aem-form-action",
       "aem-form-submit"
     ]
   },

@@ -20,12 +20,18 @@ import {
  */
 export async function loadFragment(path) {
   if (path && path.startsWith('/')) {
+    let source = path;
     let resp = await fetch(`${path}.plain.html`);
     // local preview serves authored pages under /content (same dual lookup as nav/footer)
-    if (!resp.ok && !path.startsWith('/content/')) resp = await fetch(`/content${path}.plain.html`);
+    if (!resp.ok && !path.startsWith('/content/')) {
+      source = `/content${path}`;
+      resp = await fetch(`${source}.plain.html`);
+    }
     if (resp.ok) {
       const main = document.createElement('main');
       main.innerHTML = await resp.text();
+      // blocks that need their published source, such as forms, read it from their section
+      [...main.children].forEach((section) => { section.dataset.fragmentPath = source; });
 
       // reset base path for media to fragment base
       const resetAttributeBase = (tag, attr) => {

@@ -1,7 +1,7 @@
 {
   "definitions": [
     {
-      "title": "AEM Form (Proof of Concept)",
+      "title": "AEM Form",
       "id": "aem-form",
       "plugins": {
         "xwalk": {
@@ -11,13 +11,9 @@
               "name": "AEM Form",
               "model": "aem-form",
               "filter": "aem-form",
-              "endpoint": "",
-              "formPath": "",
-              "actionType": "",
-              "emailProfile": "",
-              "databaseProfile": "",
-              "registrationProfile": "",
-              "accountProfile": ""
+              "formId": "",
+              "actionProfile": "",
+              "successMessage": ""
             }
           }
         }
@@ -32,13 +28,17 @@
             "resourceType": "core/franklin/components/block/v1/block/item",
             "template": {
               "name": "Text Field",
-              "model": "aem-form-field",
-              "kind": "field",
-              "inputKind": "text",
+              "model": "aem-form-text",
+              "kind": "text",
               "fieldName": "",
               "label": "",
               "required": false,
-              "validationRule": "none"
+              "constraint": "none",
+              "maxLength": "",
+              "placeholder": "",
+              "help": "",
+              "requiredMessage": "",
+              "constraintMessage": ""
             }
           }
         }
@@ -53,13 +53,17 @@
             "resourceType": "core/franklin/components/block/v1/block/item",
             "template": {
               "name": "Email Field",
-              "model": "aem-form-field",
-              "kind": "field",
-              "inputKind": "email",
+              "model": "aem-form-text",
+              "kind": "text",
               "fieldName": "",
               "label": "",
               "required": false,
-              "validationRule": "validateEmail"
+              "constraint": "email",
+              "maxLength": "",
+              "placeholder": "",
+              "help": "",
+              "requiredMessage": "",
+              "constraintMessage": ""
             }
           }
         }
@@ -74,13 +78,81 @@
             "resourceType": "core/franklin/components/block/v1/block/item",
             "template": {
               "name": "Text Area",
-              "model": "aem-form-field",
-              "kind": "field",
-              "inputKind": "text-area",
+              "model": "aem-form-text",
+              "kind": "textarea",
               "fieldName": "",
               "label": "",
               "required": false,
-              "validationRule": "none"
+              "constraint": "none",
+              "maxLength": "",
+              "placeholder": "",
+              "help": "",
+              "requiredMessage": "",
+              "constraintMessage": ""
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Options Field",
+      "id": "aem-form-options",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block/item",
+            "template": {
+              "name": "Options Field",
+              "model": "aem-form-options",
+              "kind": "options",
+              "fieldName": "",
+              "label": "",
+              "required": false,
+              "display": "select",
+              "options": "",
+              "requiredMessage": ""
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Country Dropdown",
+      "id": "aem-form-country",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block/item",
+            "template": {
+              "name": "Country Dropdown",
+              "model": "aem-form-lookup",
+              "kind": "lookup",
+              "fieldName": "",
+              "label": "",
+              "required": false,
+              "source": "country",
+              "requiredMessage": ""
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Language Dropdown",
+      "id": "aem-form-language",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block/item",
+            "template": {
+              "name": "Language Dropdown",
+              "model": "aem-form-lookup",
+              "kind": "lookup",
+              "fieldName": "",
+              "label": "",
+              "required": false,
+              "source": "language",
+              "requiredMessage": ""
             }
           }
         }
@@ -99,27 +171,6 @@
               "kind": "recaptcha",
               "siteKey": "",
               "captchaAction": ""
-            }
-          }
-        }
-      }
-    },
-    {
-      "title": "Form Action (Legacy)",
-      "id": "aem-form-action",
-      "plugins": {
-        "xwalk": {
-          "page": {
-            "resourceType": "core/franklin/components/block/v1/block/item",
-            "template": {
-              "name": "Form Action",
-              "model": "aem-form-action",
-              "kind": "action",
-              "actionType": "",
-              "emailProfile": "",
-              "databaseProfile": "",
-              "registrationProfile": "",
-              "accountProfile": ""
             }
           }
         }
@@ -149,73 +200,270 @@
       "fields": [
         {
           "component": "text",
-          "name": "endpoint",
-          "label": "Same-origin AEM submit URL",
-          "valueType": "string"
+          "name": "formId",
+          "label": "Form ID",
+          "valueType": "string",
+          "description": "Identifies this form on the page. Letters, digits, hyphens and underscores.",
+          "required": true
         },
         {
           "component": "text",
-          "name": "formPath",
-          "label": "Published AEM form path",
+          "name": "actionProfile",
+          "label": "Action profile ID",
+          "valueType": "string",
+          "description": "The backend action profile that handles submissions. Recipients and other settings stay on the backend.",
+          "required": true
+        },
+        {
+          "component": "text",
+          "name": "successMessage",
+          "label": "Success message",
           "valueType": "string"
-        },
-        {
-          "component": "select", "name": "actionType", "label": "Form action", "valueType": "string",
-          "description": "Only Send Email is implemented by the current backend PoC.",
-          "options": [
-            { "name": "Send Email", "value": "send-email" },
-            { "name": "Database Store", "value": "database-store" },
-            { "name": "Registration", "value": "registration" },
-            { "name": "Account Management", "value": "account-management" }
-          ]
-        },
-        {
-          "component": "text", "name": "emailProfile", "label": "Approved email profile ID",
-          "description": "Public identifier only. Configure recipients and other settings on the backend.",
-          "valueType": "string", "condition": { "===": [{ "var": "actionType" }, "send-email"] }
-        },
-        {
-          "component": "text", "name": "databaseProfile", "label": "Approved database profile ID",
-          "description": "Public identifier only. Database actions are not implemented yet.",
-          "valueType": "string", "condition": { "===": [{ "var": "actionType" }, "database-store"] }
-        },
-        {
-          "component": "text", "name": "registrationProfile", "label": "Approved registration profile ID",
-          "description": "Public identifier only. Registration actions are not implemented yet.",
-          "valueType": "string", "condition": { "===": [{ "var": "actionType" }, "registration"] }
-        },
-        {
-          "component": "text", "name": "accountProfile", "label": "Approved account profile ID",
-          "description": "Public identifier only. Account actions are not implemented yet.",
-          "valueType": "string", "condition": { "===": [{ "var": "actionType" }, "account-management"] }
         }
       ]
     },
     {
-      "id": "aem-form-field",
+      "id": "aem-form-text",
       "fields": [
         {
-          "component": "select", "name": "kind", "label": "Component", "valueType": "string",
-          "options": [{ "name": "Field", "value": "field" }]
-        },
-        {
-          "component": "select", "name": "inputKind", "label": "Field type", "valueType": "string",
+          "component": "select",
+          "name": "kind",
+          "label": "Field type",
+          "valueType": "string",
           "options": [
-            { "name": "Text", "value": "text" },
-            { "name": "Email", "value": "email" },
-            { "name": "Text area", "value": "text-area" }
+            {
+              "name": "Text",
+              "value": "text"
+            },
+            {
+              "name": "Text area",
+              "value": "textarea"
+            }
           ]
         },
-        { "component": "text", "name": "fieldName", "label": "Field name", "valueType": "string" },
-        { "component": "text", "name": "label", "label": "Label", "valueType": "string" },
-        { "component": "boolean", "name": "required", "label": "Required", "valueType": "boolean" },
         {
-          "component": "select", "name": "validationRule", "label": "Validation", "valueType": "string",
+          "component": "text",
+          "name": "fieldName",
+          "label": "Field name",
+          "valueType": "string",
+          "description": "Submitted name. Letters, digits, hyphens and underscores; unique in the form.",
+          "required": true
+        },
+        {
+          "component": "text",
+          "name": "label",
+          "label": "Label",
+          "valueType": "string",
+          "required": true
+        },
+        {
+          "component": "boolean",
+          "name": "required",
+          "label": "Required",
+          "valueType": "boolean"
+        },
+        {
+          "component": "select",
+          "name": "constraint",
+          "label": "Validation",
+          "valueType": "string",
+          "description": "Checked on the server when the form is submitted.",
           "options": [
-            { "name": "None", "value": "none" },
-            { "name": "Email", "value": "validateEmail" },
-            { "name": "Alphanumeric", "value": "validateAlphaNumeric" }
+            {
+              "name": "None",
+              "value": "none"
+            },
+            {
+              "name": "Email",
+              "value": "email"
+            },
+            {
+              "name": "Alphanumeric",
+              "value": "alphaNumeric"
+            },
+            {
+              "name": "Roman characters only",
+              "value": "roman"
+            },
+            {
+              "name": "Phone number",
+              "value": "phone"
+            },
+            {
+              "name": "Lookup: country code",
+              "value": "lookup:country"
+            },
+            {
+              "name": "Lookup: language",
+              "value": "lookup:language"
+            }
           ]
+        },
+        {
+          "component": "number",
+          "name": "maxLength",
+          "label": "Maximum length",
+          "valueType": "number"
+        },
+        {
+          "component": "text",
+          "name": "placeholder",
+          "label": "Placeholder",
+          "valueType": "string"
+        },
+        {
+          "component": "text",
+          "name": "help",
+          "label": "Help message",
+          "valueType": "string"
+        },
+        {
+          "component": "text",
+          "name": "requiredMessage",
+          "label": "Required message",
+          "valueType": "string",
+          "description": "Shown instead of the default message when the field is empty."
+        },
+        {
+          "component": "text",
+          "name": "constraintMessage",
+          "label": "Validation message",
+          "valueType": "string",
+          "description": "Shown instead of the default message when validation fails."
+        }
+      ]
+    },
+    {
+      "id": "aem-form-options",
+      "fields": [
+        {
+          "component": "select",
+          "name": "kind",
+          "label": "Field type",
+          "valueType": "string",
+          "options": [
+            {
+              "name": "Options",
+              "value": "options"
+            }
+          ]
+        },
+        {
+          "component": "text",
+          "name": "fieldName",
+          "label": "Field name",
+          "valueType": "string",
+          "description": "Submitted name. Letters, digits, hyphens and underscores; unique in the form.",
+          "required": true
+        },
+        {
+          "component": "text",
+          "name": "label",
+          "label": "Label",
+          "valueType": "string",
+          "required": true
+        },
+        {
+          "component": "boolean",
+          "name": "required",
+          "label": "Required",
+          "valueType": "boolean"
+        },
+        {
+          "component": "select",
+          "name": "display",
+          "label": "Display as",
+          "valueType": "string",
+          "options": [
+            {
+              "name": "Dropdown",
+              "value": "select"
+            },
+            {
+              "name": "Radio buttons",
+              "value": "radio"
+            },
+            {
+              "name": "Checkboxes",
+              "value": "checkbox"
+            }
+          ]
+        },
+        {
+          "component": "text",
+          "name": "options",
+          "label": "Options",
+          "valueType": "string",
+          "description": "Comma-separated. Use value=Label to submit a value that differs from its label.",
+          "required": true
+        },
+        {
+          "component": "text",
+          "name": "requiredMessage",
+          "label": "Required message",
+          "valueType": "string",
+          "description": "Shown instead of the default message when the field is empty."
+        }
+      ]
+    },
+    {
+      "id": "aem-form-lookup",
+      "fields": [
+        {
+          "component": "select",
+          "name": "kind",
+          "label": "Field type",
+          "valueType": "string",
+          "options": [
+            {
+              "name": "Lookup dropdown",
+              "value": "lookup"
+            }
+          ]
+        },
+        {
+          "component": "text",
+          "name": "fieldName",
+          "label": "Field name",
+          "valueType": "string",
+          "description": "Submitted name. Letters, digits, hyphens and underscores; unique in the form.",
+          "required": true
+        },
+        {
+          "component": "text",
+          "name": "label",
+          "label": "Label",
+          "valueType": "string",
+          "required": true
+        },
+        {
+          "component": "boolean",
+          "name": "required",
+          "label": "Required",
+          "valueType": "boolean"
+        },
+        {
+          "component": "select",
+          "name": "source",
+          "label": "Lookup",
+          "valueType": "string",
+          "options": [
+            {
+              "name": "Country",
+              "value": "country"
+            },
+            {
+              "name": "Language",
+              "value": "language"
+            }
+          ]
+        },
+        {
+          "component": "text",
+          "name": "requiredMessage",
+          "label": "Required message",
+          "valueType": "string",
+          "description": "Shown instead of the default message when the field is empty."
         }
       ]
     },
@@ -223,49 +471,28 @@
       "id": "aem-form-recaptcha",
       "fields": [
         {
-          "component": "select", "name": "kind", "label": "Component", "valueType": "string",
-          "options": [{ "name": "reCAPTCHA", "value": "recaptcha" }]
-        },
-        { "component": "text", "name": "siteKey", "label": "Public site key", "valueType": "string" },
-        { "component": "text", "name": "captchaAction", "label": "reCAPTCHA action", "valueType": "string" }
-      ]
-    },
-    {
-      "id": "aem-form-action",
-      "fields": [
-        {
-          "component": "select", "name": "kind", "label": "Component", "valueType": "string",
-          "options": [{ "name": "Action", "value": "action" }]
-        },
-        {
-          "component": "select", "name": "actionType", "label": "Form action", "valueType": "string",
-          "description": "Only Send Email is implemented by the current backend PoC.",
+          "component": "select",
+          "name": "kind",
+          "label": "Field type",
+          "valueType": "string",
           "options": [
-            { "name": "Send Email", "value": "send-email" },
-            { "name": "Database Store", "value": "database-store" },
-            { "name": "Registration", "value": "registration" },
-            { "name": "Account Management", "value": "account-management" }
+            {
+              "name": "reCAPTCHA",
+              "value": "recaptcha"
+            }
           ]
         },
         {
-          "component": "text", "name": "emailProfile", "label": "Approved email profile ID",
-          "description": "Public identifier only. Configure recipients and other settings on the backend.",
-          "valueType": "string", "condition": { "===": [{ "var": "actionType" }, "send-email"] }
+          "component": "text",
+          "name": "siteKey",
+          "label": "Public site key",
+          "valueType": "string"
         },
         {
-          "component": "text", "name": "databaseProfile", "label": "Approved database profile ID",
-          "description": "Public identifier only. Database actions are not implemented yet.",
-          "valueType": "string", "condition": { "===": [{ "var": "actionType" }, "database-store"] }
-        },
-        {
-          "component": "text", "name": "registrationProfile", "label": "Approved registration profile ID",
-          "description": "Public identifier only. Registration actions are not implemented yet.",
-          "valueType": "string", "condition": { "===": [{ "var": "actionType" }, "registration"] }
-        },
-        {
-          "component": "text", "name": "accountProfile", "label": "Approved account profile ID",
-          "description": "Public identifier only. Account actions are not implemented yet.",
-          "valueType": "string", "condition": { "===": [{ "var": "actionType" }, "account-management"] }
+          "component": "text",
+          "name": "captchaAction",
+          "label": "reCAPTCHA action",
+          "valueType": "string"
         }
       ]
     },
@@ -273,10 +500,23 @@
       "id": "aem-form-submit",
       "fields": [
         {
-          "component": "select", "name": "kind", "label": "Component", "valueType": "string",
-          "options": [{ "name": "Submit", "value": "submit" }]
+          "component": "select",
+          "name": "kind",
+          "label": "Field type",
+          "valueType": "string",
+          "options": [
+            {
+              "name": "Submit",
+              "value": "submit"
+            }
+          ]
         },
-        { "component": "text", "name": "label", "label": "Button label", "valueType": "string" }
+        {
+          "component": "text",
+          "name": "label",
+          "label": "Button label",
+          "valueType": "string"
+        }
       ]
     }
   ],
@@ -284,8 +524,14 @@
     {
       "id": "aem-form",
       "components": [
-        "aem-form-text", "aem-form-email", "aem-form-text-area", "aem-form-recaptcha",
-        "aem-form-action", "aem-form-submit"
+        "aem-form-text",
+        "aem-form-email",
+        "aem-form-text-area",
+        "aem-form-options",
+        "aem-form-country",
+        "aem-form-language",
+        "aem-form-recaptcha",
+        "aem-form-submit"
       ]
     }
   ]

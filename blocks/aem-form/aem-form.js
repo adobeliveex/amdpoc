@@ -1,18 +1,30 @@
-import createField from '../form/form-fields.js';
+import { getMetadata } from '../../scripts/aem.js';
+
+const DEFAULT_GATEWAY = '/bin/public/amd/eds/forms';
+const FAILURE_MESSAGE = 'Unable to submit the form. Please try again.';
+const SUCCESS_MESSAGE = 'Thank you. Your form was submitted.';
+const NAME = /^[A-Za-z][A-Za-z0-9_-]{0,63}$/;
+
+const CONFIG = ['formId', 'actionProfile', 'successMessage'];
+const COMMON = ['fieldName', 'label', 'required'];
+const TEXT = [...COMMON, 'constraint', 'maxLength', 'placeholder', 'help', 'requiredMessage', 'constraintMessage'];
+
+/**
+ * The cells that follow the field type in a row, per field type. The order must match the
+ * model in _aem-form.json and properties() of the backend validator for the type.
+ */
+export const FIELD_TYPES = {
+  text: TEXT,
+  textarea: TEXT,
+  options: [...COMMON, 'display', 'options', 'requiredMessage'],
+  lookup: [...COMMON, 'source', 'requiredMessage'],
+  recaptcha: ['siteKey', 'captchaAction'],
+  submit: ['label'],
+};
 
 let captchaPromise;
 let captchaSiteKey;
-
-const actionTypes = ['send-email', 'database-store', 'registration', 'account-management'];
-
-export function sameOriginUrl(value, suffix) {
-  const url = new URL(value, window.location.href);
-  if (url.origin !== window.location.origin || !url.pathname.endsWith(suffix)
-      || url.username || url.password || url.search || url.hash) {
-    throw new Error('Invalid form URL');
-  }
-  return url.href;
-}
+let fieldCount = 0;
 
 function loadCaptcha(siteKey) {
   if (captchaPromise && captchaSiteKey !== siteKey) {
@@ -49,186 +61,283 @@ function loadCaptcha(siteKey) {
   return captchaPromise;
 }
 
-export function validateDefinition(data) {
-  if (!Array.isArray(data)) throw new Error('Invalid form definition');
-  const names = new Set();
-  let submitCount = 0;
-  let captchaCount = 0;
-  let actionCount = 0;
-  data.forEach((field) => {
-    if (field.kind === 'submit') {
-      submitCount += 1;
-      if (!field.label) throw new Error('Missing submit label');
-    } else if (field.kind === 'recaptcha') {
-      captchaCount += 1;
-      if (!/^[A-Za-z0-9_-]+$/.test(field.siteKey) || !/^[A-Za-z0-9/_]+$/.test(field.captchaAction)) {
-        throw new Error('Invalid reCAPTCHA configuration');
-      }
-    } else if (field.kind === 'action') {
-      actionCount += 1;
-      if (!actionTypes.includes(field.actionType)) {
-        throw new Error('Invalid form action');
-      }
-    } else if (field.kind === 'field') {
-      if (!['text', 'email', 'text-area'].includes(field.inputKind)
-          || !['none', 'validateEmail', 'validateAlphaNumeric'].includes(field.validationRule)
-          || (field.inputKind === 'email' && field.validationRule !== 'validateEmail')
-          || !['true', 'false'].includes(field.required)
-          || !field.label || typeof field.fieldName !== 'string'
-          || !/^[A-Za-z][A-Za-z0-9_-]{0,63}$/.test(field.fieldName)
-          || field.fieldName === 'g-recaptcha-response' || names.has(field.fieldName)) {
-        throw new Error('Invalid field name');
-      }
-      names.add(field.fieldName);
-    } else {
-      throw new Error('Unsupported field type');
+/**
+ * The gateway is a site-level setting: the "form-gateway" page metadata, or the same-origin
+ * route when it is not set.
+ */
+export function gatewayUrl(value = getMetadata('form-gateway')) {
+  const url = new URL(value || DEFAULT_GATEWAY, window.location.href);
+  const trusted = url.protocol === 'https:' || url.origin === window.location.origin
+    || url.hostname === 'localhost';
+  if (!trusted || url.username || url.password || url.search || url.hash) {
+    throw new Error('Invalid form gateway');
+  }
+  return url.href.replace(/\/$/, '');
+}
+
+/**
+ * Reads the block rows: one single-cell row per form property, then one row per field with the
+ * field type in the first cell.
+ */
+export function readForm(rows) {
+  const config = {};
+  const fields = [];
+  rows.forEach((row) => {
+    const cells = [...row.children].map((cell) => cell.textContent.trim());
+    if (!fields.length && cells.length === 1) {
+      const property = CONFIG[Object.keys(config).length];
+      if (property) [config[property]] = cells;
+    } else if (cells.length) {
+      const [type, ...values] = cells;
+      const field = { type, row };
+      (FIELD_TYPES[type] || []).forEach((property, index) => { field[property] = values[index] || ''; });
+      fields.push(field);
     }
   });
-  if (!names.size || names.size > 50 || submitCount !== 1
-      || captchaCount !== 1 || actionCount > 1) {
-    throw new Error('Invalid form definition');
+  return { config, fields };
+}
+
+/** Rejects a form the gateway would also refuse, so visitors never fill in a broken form. */
+export function validateForm({ config, fields }) {
+  if (!NAME.test(config.formId || '')) throw new Error('Missing or invalid form ID');
+  if (!NAME.test(config.actionProfile || '')) throw new Error('Missing or invalid action profile');
+  const names = new Set();
+  fields.forEach((field) => {
+    if (!FIELD_TYPES[field.type]) throw new Error(`Unsupported field type: ${field.type}`);
+    if (!FIELD_TYPES[field.type].includes('fieldName')) return;
+    if (!NAME.test(field.fieldName) || names.has(field.fieldName)) {
+      throw new Error(`Invalid or duplicate field name: ${field.fieldName}`);
+    }
+    names.add(field.fieldName);
+  });
+  const captcha = fields.filter((field) => field.type === 'recaptcha');
+  if (!names.size || fields.filter((field) => field.type === 'submit').length !== 1 || captcha.length !== 1
+      || !/^[A-Za-z0-9_-]+$/.test(captcha[0].siteKey) || !/^[A-Za-z0-9/_]+$/.test(captcha[0].captchaAction)) {
+    throw new Error('A form needs fields, one reCAPTCHA and one submit button');
   }
 }
 
-export function readRows(rows) {
-  return rows.map((row) => {
-    const cells = [...row.children].map((cell) => cell.textContent.trim());
-    if (cells[0] === 'field' && cells.length === 6) {
-      const [kind, inputKind, fieldName, label, required, validationRule] = cells;
-      return {
-        kind, inputKind, fieldName, label, required, validationRule, row,
-      };
-    }
-    if (cells[0] === 'recaptcha' && cells.length === 3) {
-      const [kind, siteKey, captchaAction] = cells;
-      return {
-        kind, siteKey, captchaAction, row,
-      };
-    }
-    if (cells[0] === 'action' && cells.length >= 2 && cells.length <= 6) {
-      return { kind: 'action', actionType: cells[1], row };
-    }
-    if (cells[0] === 'submit' && cells.length === 2) {
-      const [kind, label] = cells;
-      return { kind, label, row };
-    }
-    throw new Error('Invalid form component');
+/** Options are authored as a comma-separated list of "value=Label" or plain labels. */
+export function readOptions(text) {
+  return text.split(',').map((option) => {
+    const [value, ...label] = option.split('=');
+    return { value: value.trim(), label: (label.join('=') || value).trim() };
+  }).filter((option) => option.value);
+}
+
+function addOptions(select, options) {
+  options.forEach(({ value, label }) => {
+    const option = document.createElement('option');
+    option.value = value;
+    option.textContent = label;
+    select.append(option);
   });
 }
 
-export function readConfiguration(rows) {
-  if (!rows.length || rows[0].children.length !== 1) throw new Error('Invalid form configuration');
-  let end = 1;
-  while (end < rows.length && rows[end].children.length === 1) end += 1;
-  if (end > 7) throw new Error('Invalid form configuration');
-  const second = end > 1 ? rows[1].textContent.trim() : '';
-  return {
-    endpoint: sameOriginUrl(rows[0].querySelector('a')?.href || rows[0].textContent.trim(), '.submit.json'),
-    formPath: actionTypes.includes(second) ? '' : second,
-    definitionRows: rows.slice(end),
-  };
+async function loadLookup(select, gateway, source) {
+  try {
+    const response = await fetch(`${gateway}/lookup?source=${encodeURIComponent(source)}`);
+    if (!response.ok) throw new Error(`Lookup ${source} returned ${response.status}`);
+    addOptions(select, (await response.json()).options);
+  } catch (error) {
+    // eslint-disable-next-line no-console
+    console.error('AEM form lookup could not be loaded', error);
+  }
 }
 
-function showErrors(form, status, errors) {
+function createControl(field, gateway) {
+  if (field.type === 'textarea') return document.createElement('textarea');
+  if (field.type === 'text') {
+    const input = document.createElement('input');
+    input.type = { email: 'email', phone: 'tel' }[field.constraint] || 'text';
+    return input;
+  }
+  const select = document.createElement('select');
+  select.append(document.createElement('option'));
+  if (field.type === 'options') addOptions(select, readOptions(field.options));
+  else if (gateway) loadLookup(select, gateway, field.source);
+  return select;
+}
+
+/**
+ * Renders a field with an empty message element under the control. The same element shows
+ * every message for the field, so server messages always appear under their field.
+ */
+export function renderField(field, gateway) {
+  const wrapper = document.createElement('div');
+  wrapper.className = `field-wrapper ${field.type}-wrapper`;
+  if (field.type === 'submit') {
+    const button = document.createElement('button');
+    button.type = 'submit';
+    button.className = 'button';
+    button.textContent = field.label || 'Submit';
+    wrapper.append(button);
+    return wrapper;
+  }
+
+  fieldCount += 1;
+  const id = `aem-form-field-${fieldCount}`;
+  const required = field.required === 'true';
+  const describedBy = [`${id}-error`];
+  wrapper.dataset.field = field.fieldName;
+
+  if (field.type === 'options' && ['radio', 'checkbox'].includes(field.display)) {
+    const group = document.createElement('fieldset');
+    const legend = document.createElement('legend');
+    legend.textContent = field.label;
+    if (required) legend.dataset.required = 'true';
+    group.append(legend);
+    group.setAttribute('aria-describedby', describedBy[0]);
+    readOptions(field.options).forEach(({ value, label }) => {
+      const option = document.createElement('label');
+      const input = document.createElement('input');
+      input.type = field.display;
+      input.name = field.fieldName;
+      input.value = value;
+      option.append(input, ` ${label}`);
+      group.append(option);
+    });
+    wrapper.append(group);
+  } else {
+    const label = document.createElement('label');
+    label.htmlFor = id;
+    label.textContent = field.label;
+    if (required) label.dataset.required = 'true';
+    const control = createControl(field, gateway);
+    control.id = id;
+    control.name = field.fieldName;
+    control.required = required;
+    if (field.placeholder) control.placeholder = field.placeholder;
+    if (Number(field.maxLength) > 0) control.maxLength = Number(field.maxLength);
+    wrapper.append(label, control);
+    if (field.help) {
+      const help = document.createElement('p');
+      help.className = 'aem-form-help';
+      help.id = `${id}-help`;
+      help.textContent = field.help;
+      describedBy.unshift(help.id);
+      wrapper.append(help);
+    }
+    control.setAttribute('aria-describedby', describedBy.join(' '));
+  }
+
+  const error = document.createElement('p');
+  error.className = 'aem-form-field-error';
+  error.id = `${id}-error`;
+  error.hidden = true;
+  wrapper.append(error);
+  return wrapper;
+}
+
+function setError(wrapper, message) {
+  const error = wrapper.querySelector('.aem-form-field-error');
+  error.textContent = message || '';
+  error.hidden = !message;
+  wrapper.querySelectorAll('input, textarea, select').forEach((control) => {
+    if (message) control.setAttribute('aria-invalid', 'true');
+    else control.removeAttribute('aria-invalid');
+  });
+}
+
+function findWrapper(form, name) {
+  return [...form.querySelectorAll('.field-wrapper')].find((wrapper) => wrapper.dataset.field === name);
+}
+
+/**
+ * Shows each message under its field and focuses the first invalid field. Errors without a
+ * field, such as a failed reCAPTCHA, go to the form status.
+ */
+export function showErrors(form, status, errors) {
+  const general = [];
   let first;
-  Object.entries(errors).forEach(([name, message]) => {
-    const field = [...form.querySelectorAll('input, textarea')].find((item) => item.name === name);
-    if (!field || typeof message !== 'string') return;
-    const error = document.createElement('span');
-    error.className = 'aem-form-field-error';
-    error.id = `${field.id}-server-error`;
-    error.textContent = message;
-    field.setAttribute('aria-invalid', 'true');
-    field.setAttribute('aria-describedby', [field.getAttribute('aria-describedby'), error.id].filter(Boolean).join(' '));
-    field.parentElement.append(error);
-    if (!first) first = field;
+  errors.forEach(({ field, message }) => {
+    const wrapper = field && findWrapper(form, field);
+    if (!wrapper) {
+      general.push(message);
+    } else if (wrapper.querySelector('.aem-form-field-error').hidden) {
+      setError(wrapper, message);
+      first = first || wrapper.querySelector('input, textarea, select');
+    }
   });
-  status.textContent = first ? 'Please correct the highlighted fields.' : 'Unable to submit the form. Please try again.';
+  status.textContent = general.join(' ');
   if (first) first.focus();
 }
 
-function clearErrors(form) {
-  form.querySelectorAll('.aem-form-field-error').forEach((error) => {
-    const field = error.parentElement.querySelector('[aria-invalid="true"]');
-    if (field) {
-      const ids = (field.getAttribute('aria-describedby') || '').split(' ').filter((id) => id !== error.id);
-      if (ids.length) field.setAttribute('aria-describedby', ids.join(' '));
-      else field.removeAttribute('aria-describedby');
-      field.removeAttribute('aria-invalid');
-    }
-    error.remove();
+/** Checkbox groups submit their selected values comma-separated. */
+export function readValues(form) {
+  const data = {};
+  new FormData(form).forEach((value, name) => {
+    data[name] = name in data ? `${data[name]},${value}` : value;
   });
+  return data;
 }
 
-export async function submit(form, status, endpoint, siteKey, action, formPath) {
+async function post(gateway, endpoint, payload) {
+  const response = await fetch(`${gateway}/${endpoint}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(20000),
+  });
+  return response.json();
+}
+
+async function submit(form, status, context) {
   if (form.dataset.submitting === 'true') return;
   form.dataset.submitting = 'true';
   const button = form.querySelector('button[type="submit"]');
   button.disabled = true;
-  clearErrors(form);
+  form.querySelectorAll('.field-wrapper[data-field]').forEach((wrapper) => setError(wrapper, ''));
   status.textContent = '';
   try {
+    const { siteKey, captchaAction } = context.captcha;
     const api = await loadCaptcha(siteKey);
-    const token = await api.execute(siteKey, { action });
-    if (!token) throw new Error('reCAPTCHA did not return a token');
-    const data = Object.fromEntries(new FormData(form).entries());
-    data['g-recaptcha-response'] = token;
-    const payload = { data };
-    if (formPath) payload.formPath = formPath;
-    const response = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
+    const captchaToken = await api.execute(siteKey, { action: captchaAction });
+    const result = await post(context.gateway, 'submit', {
+      ...context.envelope, data: readValues(form), captchaToken,
     });
-    const result = await response.json();
-    if (response.ok && result.success === true) {
-      status.textContent = 'Your form was submitted.';
-      form.reset();
-    } else if (result.errors && typeof result.errors === 'object') {
+    if (result.status === 'ok') {
+      form.replaceChildren(status);
+      status.textContent = context.successMessage || SUCCESS_MESSAGE;
+    } else if (result.status === 'invalid' && Array.isArray(result.errors)) {
       showErrors(form, status, result.errors);
     } else {
-      status.textContent = result.message || 'Unable to submit the form. Please try again.';
+      status.textContent = result.message || FAILURE_MESSAGE;
     }
   } catch (error) {
     // eslint-disable-next-line no-console
     console.error('AEM form submission failed', error);
-    status.textContent = 'Unable to submit the form. Please try again.';
+    status.textContent = FAILURE_MESSAGE;
   } finally {
     button.disabled = false;
     form.dataset.submitting = 'false';
   }
 }
 
+/** Asks the gateway to check one field as soon as the visitor changes it. */
+async function validateInline(form, control, context) {
+  const { name } = control;
+  const wrapper = name && findWrapper(form, name);
+  if (!wrapper || form.dataset.submitting === 'true') return;
+  const value = readValues(form)[name] || '';
+  // Best effort: the submission is validated again on the server.
+  const result = await post(context.gateway, 'validate', {
+    ...context.envelope, data: { [name]: value }, fields: [name],
+  }).catch(() => null);
+  if (!result || form.dataset.submitting === 'true' || (readValues(form)[name] || '') !== value) return;
+  const error = result.status === 'invalid' && result.errors.find((item) => item.field === name);
+  setError(wrapper, error ? error.message : '');
+}
+
 function decorateEditor(block) {
+  const { fields } = readForm([...block.children]);
   [...block.children].forEach((row) => {
-    const cells = [...row.children];
-    const values = cells.map((cell) => cell.textContent.trim());
-    const kind = values[0];
-    if (!['field', 'submit', 'recaptcha', 'action'].includes(kind)) return;
-
-    const preview = document.createElement('div');
-    if (kind === 'field') {
-      const inputKind = ['text', 'email', 'text-area'].includes(values[1]) ? values[1] : 'text';
-      const label = document.createElement('label');
-      label.textContent = values[3] || ({ text: 'Text Field', email: 'Email Field', 'text-area': 'Text Area' })[inputKind];
-      const input = document.createElement(inputKind === 'text-area' ? 'textarea' : 'input');
-      if (inputKind !== 'text-area') input.type = inputKind;
-      input.readOnly = true;
-      input.tabIndex = -1;
-      label.append(input);
-      preview.className = 'field-wrapper';
-      preview.append(label);
-    } else if (kind === 'submit') {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.tabIndex = -1;
-      button.textContent = values[1] || 'Submit';
-      preview.append(button);
-    } else {
-      preview.textContent = kind === 'recaptcha' ? 'Form reCAPTCHA' : 'Form Action (Legacy)';
-    }
-
-    cells.forEach((cell) => { cell.hidden = true; });
+    const field = fields.find((item) => item.row === row);
+    [...row.children].forEach((cell) => { cell.hidden = true; });
+    if (!field || !FIELD_TYPES[field.type]) return;
+    const preview = field.type === 'recaptcha' ? document.createElement('p') : renderField(field);
+    if (field.type === 'recaptcha') preview.textContent = 'Form reCAPTCHA';
+    preview.inert = true;
     row.append(preview);
   });
 }
@@ -240,38 +349,40 @@ export default async function decorate(block) {
   }
 
   try {
-    const { endpoint, formPath, definitionRows } = readConfiguration([...block.children]);
-    const definition = readRows(definitionRows);
-    validateDefinition(definition);
-    const captcha = definition.find((field) => field.kind === 'recaptcha');
+    const definition = readForm([...block.children]);
+    validateForm(definition);
+    const { config, fields } = definition;
+    const context = {
+      gateway: gatewayUrl(),
+      envelope: {
+        page: block.closest('[data-fragment-path]')?.dataset.fragmentPath || window.location.pathname,
+        formId: config.formId,
+        lang: document.documentElement.lang || 'en',
+      },
+      captcha: fields.find((field) => field.type === 'recaptcha'),
+      successMessage: config.successMessage,
+    };
+
     const form = document.createElement('form');
-    const fields = await Promise.all(definition.map(async (field) => {
-      if (field.kind === 'recaptcha' || field.kind === 'action') {
-        field.row.hidden = true;
-        return field.row;
-      }
-      const rendered = await createField({
-        Type: field.kind === 'submit' ? 'submit' : field.inputKind,
-        Name: field.fieldName || '',
-        Label: field.label,
-        Mandatory: field.required || '',
-        Placeholder: '',
-        Value: '',
-      }, form);
-      field.row.replaceChildren(rendered);
-      return field.row;
-    }));
-    form.append(...fields);
+    form.noValidate = true;
+    fields.filter((field) => field.type !== 'recaptcha').forEach((field) => {
+      field.row.replaceChildren(renderField(field, context.gateway));
+      form.append(field.row);
+    });
     const status = document.createElement('p');
     status.className = 'aem-form-status';
     status.setAttribute('role', 'status');
     form.append(status);
     block.replaceChildren(form);
+
     form.addEventListener('submit', (event) => {
       event.preventDefault();
-      if (form.reportValidity()) {
-        submit(form, status, endpoint, captcha.siteKey, captcha.captchaAction, formPath);
-      }
+      submit(form, status, context);
+    });
+    form.addEventListener('change', (event) => validateInline(form, event.target, context));
+    form.addEventListener('input', (event) => {
+      const wrapper = event.target.closest('.field-wrapper[data-field]');
+      if (wrapper) setError(wrapper, '');
     });
   } catch (error) {
     // eslint-disable-next-line no-console
