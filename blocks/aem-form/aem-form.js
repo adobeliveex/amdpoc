@@ -5,7 +5,7 @@ const FAILURE_MESSAGE = 'Unable to submit the form. Please try again.';
 const SUCCESS_MESSAGE = 'Thank you. Your form was submitted.';
 const NAME = /^[A-Za-z][A-Za-z0-9_-]{0,63}$/;
 
-const CONFIG = ['formId', 'actionProfile', 'successMessage'];
+const CONFIG = ['formId', 'action', 'successMessage'];
 const COMMON = ['fieldName', 'label', 'required'];
 const TEXT = [...COMMON, 'constraint', 'maxLength', 'placeholder', 'help', 'requiredMessage', 'constraintMessage'];
 
@@ -77,16 +77,18 @@ export function gatewayUrl(value = getMetadata('form-gateway')) {
 
 /**
  * Reads the block rows: one single-cell row per form property, then one row per field with the
- * field type in the first cell.
+ * field type in the first cell. The form properties end with one action fragment picker per
+ * action; only the picker of the selected action is shown to the author.
  */
 export function readForm(rows) {
-  const config = {};
+  const config = { fragments: [] };
   const fields = [];
   rows.forEach((row) => {
     const cells = [...row.children].map((cell) => cell.textContent.trim());
     if (!fields.length && cells.length === 1) {
-      const property = CONFIG[Object.keys(config).length];
+      const property = CONFIG[Object.keys(config).length - 1];
       if (property) [config[property]] = cells;
+      else if (cells[0]) config.fragments.push(cells[0]);
     } else if (cells.length) {
       const [type, ...values] = cells;
       const field = { type, row };
@@ -100,7 +102,11 @@ export function readForm(rows) {
 /** Rejects a form the gateway would also refuse, so visitors never fill in a broken form. */
 export function validateForm({ config, fields }) {
   if (!NAME.test(config.formId || '')) throw new Error('Missing or invalid form ID');
-  if (!NAME.test(config.actionProfile || '')) throw new Error('Missing or invalid action profile');
+  if (!config.action) throw new Error('Missing form action');
+  // the settings of an action are picked from the folder named after it
+  if (!config.fragments.some((path) => path.includes(`/${config.action}/`))) {
+    throw new Error('Missing form action settings');
+  }
   const names = new Set();
   fields.forEach((field) => {
     if (!FIELD_TYPES[field.type]) throw new Error(`Unsupported field type: ${field.type}`);

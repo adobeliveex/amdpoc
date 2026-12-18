@@ -206,8 +206,9 @@
                   "model": "aem-form",
                   "filter": "aem-form",
                   "formId": "",
-                  "actionProfile": "",
-                  "successMessage": ""
+                  "action": "",
+                  "successMessage": "",
+                  "sendEmailFragment": ""
                 }
               }
             }

@@ -20,8 +20,9 @@ const row = (...cells) => ({ children: cells.map((textContent) => ({ textContent
 // the block as published for the site root, with the cells of the current models
 const published = () => [
   row('contact'),
-  row('contact-sales'),
+  row('send-email'),
   row(''),
+  row('/content/dam/site/form-actions/send-email/contact-sales'),
   row('text', 'firstName', 'First name', 'true', 'roman', '40', '', '', 'Enter your first name.', ''),
   row('textarea', 'message', 'Message', 'false', 'none'),
   row('options', 'topic', 'Topic', 'false', 'radio', 'sales=Sales, Other', ''),
@@ -43,16 +44,32 @@ test('each Universal Editor model renders its cells in the order the block reads
     });
   });
   assert.deepEqual(types.sort(), Object.keys(FIELD_TYPES).sort());
-  assert.deepEqual(
-    models.find((model) => model.id === 'aem-form').fields.map((field) => field.name),
-    ['formId', 'actionProfile', 'successMessage'],
-  );
+});
+
+test('every form action has a settings picker shown only for that action, in its own folder', async () => {
+  const { models } = JSON.parse(await readFile(new URL('../blocks/aem-form/_aem-form.json', import.meta.url)));
+  const [formId, action, successMessage, ...pickers] = models.find((model) => model.id === 'aem-form').fields;
+  assert.deepEqual([formId.name, action.name, successMessage.name], ['formId', 'action', 'successMessage']);
+  assert.deepEqual(pickers.map((picker) => picker.condition['==='][1]), action.options.map(({ value }) => value));
+  pickers.forEach((picker) => {
+    const [variable, value] = picker.condition['==='];
+    assert.equal(picker.component, 'aem-content-fragment');
+    // the backend recognises a picker by this suffix when it reads the form from the repository
+    assert.match(picker.name, /Fragment$/);
+    assert.equal(variable.var, 'action');
+    assert.ok(picker.validation.rootPath.endsWith(`/${value}`), picker.name);
+  });
 });
 
 test('reads form properties and typed fields from the published rows', () => {
   const form = readForm(published());
   validateForm(form);
-  assert.deepEqual(form.config, { formId: 'contact', actionProfile: 'contact-sales', successMessage: '' });
+  assert.deepEqual(form.config, {
+    formId: 'contact',
+    action: 'send-email',
+    successMessage: '',
+    fragments: ['/content/dam/site/form-actions/send-email/contact-sales'],
+  });
   const [firstName, message] = form.fields;
   assert.equal(firstName.type, 'text');
   assert.equal(firstName.constraint, 'roman');
@@ -69,11 +86,14 @@ test('refuses forms the gateway would refuse', () => {
     return () => validateForm(readForm(rows));
   };
   assert.throws(broken((rows) => { rows[0] = row(''); }), /form ID/);
-  assert.throws(broken((rows) => { rows[1] = row(''); }), /action profile/);
+  assert.throws(broken((rows) => { rows[1] = row(''); }), /form action/);
+  assert.throws(broken((rows) => { rows[3] = row(''); }), /action settings/);
+  // a fragment left over from another action does not count
+  assert.throws(broken((rows) => { rows[3] = row('/content/dam/site/form-actions/db-store/x'); }), /action settings/);
   assert.throws(broken((rows) => rows.push(row('upload', 'file', 'File'))), /Unsupported field type/);
   assert.throws(broken((rows) => rows.push(row('text', 'firstName', 'Again'))), /duplicate field name/);
   assert.throws(broken((rows) => rows.push(row('text', 'first name', 'Spaces'))), /Invalid/);
-  assert.throws(broken((rows) => rows.splice(7, 1)), /reCAPTCHA/);
+  assert.throws(broken((rows) => rows.splice(8, 1)), /reCAPTCHA/);
   assert.throws(broken((rows) => rows.push(row('submit', 'Again'))), /submit/);
 });
 

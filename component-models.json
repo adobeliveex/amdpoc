@@ -359,18 +359,42 @@
         "required": true
       },
       {
-        "component": "text",
-        "name": "actionProfile",
-        "label": "Action profile ID",
+        "component": "select",
+        "name": "action",
+        "label": "Form action",
         "valueType": "string",
-        "description": "The backend action profile that handles submissions. Recipients and other settings stay on the backend.",
-        "required": true
+        "required": true,
+        "description": "What happens when the form is submitted.",
+        "options": [
+          {
+            "name": "Send Email",
+            "value": "send-email"
+          }
+        ]
       },
       {
         "component": "text",
         "name": "successMessage",
         "label": "Success message",
         "valueType": "string"
+      },
+      {
+        "component": "aem-content-fragment",
+        "name": "sendEmailFragment",
+        "label": "Send Email settings",
+        "valueType": "string",
+        "description": "The content fragment that holds the settings of this action. Only its path is published with the page.",
+        "condition": {
+          "===": [
+            {
+              "var": "action"
+            },
+            "send-email"
+          ]
+        },
+        "validation": {
+          "rootPath": "/content/dam/amdpoc/form-actions/send-email"
+        }
       }
     ]
   },
